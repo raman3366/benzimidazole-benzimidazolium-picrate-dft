@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: "If you use this data or code, please cite it as below."
+type: dataset
+title: "Benzimidazole benzimidazolium picrate: DFT data on the N–H···O and N–H···N hydrogen bonds of the benzimidazolium cation (cluster, continuum and periodic models)"
+authors:
+  - family-names: "Lasalle"
+    given-names: "B. Sahaya Infant"
+    affiliation: "Department of Physics, SSN Research Centre, Sri Sivasubramaniya Nadar College of Engineering, Kalavakkam 603110, Tamil Nadu, India"
+  - family-names: "Lakshmipathi"
+    given-names: "Anantha Raman"
+    affiliation: "Department of Mechanical Engineering, Rajalakshmi Institute of Technology, Chennai 600124, India"
+    orcid: "https://orcid.org/0000-0003-3465-286X"
+    email: "raman3366@gmail.com"
+  - family-names: "Pandian"
+    given-names: "Muthu Senthil"
+    affiliation: "Department of Physics, SSN Research Centre, Sri Sivasubramaniya Nadar College of Engineering, Kalavakkam 603110, Tamil Nadu, India"
+  - family-names: "Saravanakkumar"
+    given-names: "D."
+    affiliation: "PG and Research Department of Physics, Thiagarajar College (Autonomous), Madurai 625009, Tamil Nadu, India"
+  - family-names: "Varaddharajan"
+    given-names: "Venkatramanan"
+    affiliation: "Department of Biotechnology, PSG College of Technology, Coimbatore, Tamil Nadu, India"
+  - family-names: "Selvarani"
+    given-names: "S."
+    affiliation: "PG and Research Department of Zoology, Thiagarajar College (Autonomous), Madurai 625009, Tamil Nadu, India"
+repository-code: "https://github.com/raman3366/benzimidazole-benzimidazolium-picrate-dft"
+# CC BY 4.0 for the dataset as a whole (data and documentation); the code in scripts/ is MIT (LICENSE).
+license: CC-BY-4.0
+keywords:
+  - benzimidazole benzimidazolium picrate
+  - hydrogen bonding
+  - proton-transfer salt
+  - density functional theory
+  - dielectric screening
+  - periodic DFT
+references:
+  - type: article
+    title: "Crystal structure, thermal and optical properties of Benzimidazole benzimidazolium picrate crystal"
+    authors:
+      - family-names: "Jagadesan"
+        given-names: "A."
+      - family-names: "Peramaiyan"
+        given-names: "G."
+      - family-names: "Srinivasan"
+        given-names: "T."
+      - family-names: "Mohan Kumar"
+        given-names: "R."
+      - family-names: "Arjunan"
+        given-names: "S."
+    journal: "Journal of Crystal Growth"
+    volume: 436
+    start: 40
+    end: 45
+    year: 2016
+    doi: "10.1016/j.jcrysgro.2015.11.013"

@@ -1,0 +1,61 @@
+{
+  "title": "Benzimidazole benzimidazolium picrate: DFT data on the N–H···O and N–H···N hydrogen bonds of the benzimidazolium cation (cluster, continuum and periodic models)",
+  "upload_type": "dataset",
+  "description": "<p>Data and scripts for a computational study of the two hydrogen bonds that the benzimidazolium cation donates in benzimidazole benzimidazolium picrate (CCDC 1426073): N–H···O to the picrate anion and N–H···N to the neutral benzimidazole. Contents: the specification and builder of the hydrogen-bonded cluster, one settings file per calculation, geometries, optimisation histories, frequencies, wavefunctions, analysis outputs, periodic crystal calculations, and the data and scripts behind every table and figure of the associated paper. The crystal structure itself (Jagadesan et al., J. Cryst. Growth 2016) is not redistributed; obtain it from the CCDC.</p><p>Code (scripts/): MIT License. Data and documentation: CC BY 4.0 (see LICENSE and LICENSE-DATA).</p>",
+  "creators": [
+    {
+      "name": "Lasalle, B. Sahaya Infant",
+      "affiliation": "Department of Physics, SSN Research Centre, Sri Sivasubramaniya Nadar College of Engineering, Kalavakkam 603110, Tamil Nadu, India"
+    },
+    {
+      "name": "Lakshmipathi, Anantha Raman",
+      "affiliation": "Department of Mechanical Engineering, Rajalakshmi Institute of Technology, Chennai 600124, India",
+      "orcid": "0000-0003-3465-286X"
+    },
+    {
+      "name": "Pandian, Muthu Senthil",
+      "affiliation": "Department of Physics, SSN Research Centre, Sri Sivasubramaniya Nadar College of Engineering, Kalavakkam 603110, Tamil Nadu, India"
+    },
+    {
+      "name": "Saravanakkumar, D.",
+      "affiliation": "PG and Research Department of Physics, Thiagarajar College (Autonomous), Madurai 625009, Tamil Nadu, India"
+    },
+    {
+      "name": "Varaddharajan, Venkatramanan",
+      "affiliation": "Department of Biotechnology, PSG College of Technology, Coimbatore, Tamil Nadu, India"
+    },
+    {
+      "name": "Selvarani, S.",
+      "affiliation": "PG and Research Department of Zoology, Thiagarajar College (Autonomous), Madurai 625009, Tamil Nadu, India"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "benzimidazole benzimidazolium picrate",
+    "hydrogen bonding",
+    "proton-transfer salt",
+    "homoconjugated cation",
+    "density functional theory",
+    "dielectric screening",
+    "periodic DFT",
+    "QTAIM",
+    "CCDC 1426073"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.jcrysgro.2015.11.013",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5517/cc1jvycp",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    }
+  ],
+  "language": "eng",
+  "notes": "Contact for the DFT data: Anantha Raman Lakshmipathi (raman3366@gmail.com). Version number, paper reference and DOI are set at release."
+}
