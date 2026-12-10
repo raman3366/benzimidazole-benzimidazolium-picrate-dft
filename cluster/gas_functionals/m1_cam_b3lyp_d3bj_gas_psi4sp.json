@@ -1,0 +1,14 @@
+{
+  "status": "ok",
+  "code": "psi4",
+  "psi4_version": "1.11",
+  "job": "c4_gas_psi4sp",
+  "functional": "cam-b3lyp-d3bj",
+  "basis": "6-311++g(d,p)",
+  "eps": null,
+  "energy_Ha": -1680.5074947214143,
+  "homo_eV": -7.750996601806068,
+  "lumo_eV": -1.4036342362034944,
+  "gap_eV": 6.3473623656025735,
+  "wall_s": 1980.09
+}

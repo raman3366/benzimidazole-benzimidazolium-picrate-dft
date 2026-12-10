@@ -1,45 +1,73 @@
-# Benzimidazole benzimidazolium picrate: DFT data on its N–H···O and N–H···N hydrogen bonds
+# From Vacuum to Crystal: Electrostatic Screening and Competing N–H···O⁻ and N⁺–H···N Hydrogen Bonds in Benzimidazole Benzimidazolium Picrate — Computational Dataset
 
-Data and scripts for a computational study of the hydrogen bonds that the benzimidazolium cation donates in
-benzimidazole benzimidazolium picrate (BTP; C₂₀H₁₅N₇O₇; CCDC 1426073): N–H···O to the picrate anion and N–H···N to the
-neutral benzimidazole. The calculations combine a hydrogen-bonded cluster cut from the crystal, continuum screening,
-and periodic and embedded models of the crystal.
+**Authors:** B. Sahaya Infant Lasalle,¹\* Anantha Raman Lakshmipathi,²\* Muthu Senthil Pandian,¹ D. Saravanakkumar,³ Venkatramanan Varaddharajan,⁴ and S. Selvarani⁵
 
-> **Status: in preparation.** The repository is being filled as the calculations finish. Nothing here is final until
-> release v1.0.0, which will carry the Zenodo DOI cited in the paper.
+1. Department of Physics, SSN Research Centre, Sri Sivasubramaniya Nadar College of Engineering, Kalavakkam 603110, Tamil Nadu, India (`sahayainfant@gmail.com`)
+2. Centre of Excellence in Computational Discovery, Department of Mechanical Engineering, Rajalakshmi Institute of Technology, Chennai, Tamil Nadu, India - 600124 (`raman3366@gmail.com`; ORCID [0000-0003-3465-286X](https://orcid.org/0000-0003-3465-286X))
+3. PG and Research Department of Physics, Thiagarajar College (Autonomous), Madurai 625009, Tamil Nadu, India
+4. Department of Biotechnology, PSG College of Technology, Peelamedu, Coimbatore, Tamil Nadu, India
+5. PG and Research Department of Zoology, Thiagarajar College (Autonomous), Madurai 625009, Tamil Nadu, India
 
-## Contents (planned layout)
+\*Co-corresponding authors.
+
+---
+
+## Overview
+
+This repository archives the complete computational inputs, converged geometries, raw single-point energies, topological/charge analyses, periodic plane-wave outputs, tables, 600-dpi figures, and reproducibility scripts for our study of intra-cation hydrogen-bond donor competition in crystalline **benzimidazole benzimidazolium picrate** (BTP; C₂₀H₁₅N₇O₇; triclinic *P*1̄, *Z* = 2; CCDC 1426073).
+
+Key headline results independently verifiable directly from the archived raw data:
+
+- **Vacuum vs. screened donor reversal:** ΔNH = *d*(N5–H5) − *d*(N4–H4A) flips from `+0.0175` to `+0.0209 Å` in vacuum (B3LYP, B3LYP-D3(BJ), CAM-B3LYP-D3(BJ)) to `−0.0155 Å` in the screened crystallographic frame (`ε = 78.36`), crossing donor balance continuously at **`ε* = 1.65`** (`ε*_Onsager = 1.645`, `ε*_linear = 1.752`).
+- **Quantum 1D Colbert–Miller DVR amplification:** Zero-point proton anharmonicity symmetrically amplifies both limits (`+44%` in vacuum: `ΔNH₀ = +0.0251 Å`; `+56%` in the screened crystal frame: `ΔNH₀ = −0.0319 Å`, bound ground state `E₀ = 3.50 kcal mol⁻¹` below a `9.00 kcal mol⁻¹` proton-transfer barrier), driving a **`945 cm⁻¹`** anharmonic stretching reversal (`−377` to `+568 cm⁻¹`).
+- **Explicit crystal lattice models:** Periodic plane-wave DFT relaxations restore ~`6.0°` ring coplanarity with **`ΔNH = −0.02265 Å`** (PBE-D3(BJ)) and **`−0.01929 Å`** (optB88-vdW), refined to **`−0.01551 Å`** in a zero-continuum 6,223-charge Madelung-embedded hybrid cluster with inverted QTAIM bond-critical-point covalency.
+- **Three-body anticooperativity:** Boys–Bernardi counterpoise decomposition yields geometry-invariant gas-phase anticooperativity (`Δ³E = +7.05` and `+7.15 kcal mol⁻¹`), quenched by ~90% under dielectric screening (`+0.59` and `+0.76 kcal mol⁻¹`).
+
+---
+
+## Quick-Start Verification (< 5 s)
+
+Any reviewer or reader with Python 3.9+, `numpy`, and `scipy` can independently re-verify every headline numerical result directly from the raw archived files and confirm full `SHA256SUMS.txt` integrity:
+
+```bash
+python3 scripts/verify_reproducibility.py
+```
+
+---
+
+## Repository Structure
 
 | Folder | Contents |
 |---|---|
-| `structure/` | Citation of the deposited crystal structure, its checksum, and the specification of the hydrogen-bonded cluster (symmetry operation per moiety, atom labels and order) |
-| `cases/` | One JSON file per calculation, with every setting the run used |
-| `calculations/<case>/` | Geometries, optimisation histories, frequencies and Hessians, wavefunctions (Molden, compressed), analysis outputs, run records |
-| `crosscheck/` | Program and functional cross-checks of the key structures |
-| `periodic/` | Periodic DFT inputs and outputs for the crystal, and the generator that builds them from the CIF |
-| `tables/`, `figures/` | Data behind every table and figure of the paper; figures are rendered by script from these files |
-| `scripts/` | Cluster builder, analysis, tables and figures, and `reproduce.sh` |
-| `docs/` | Protocol, data dictionary (units, atom indexing, labels) and provenance |
+| `geometries/` | Converged Cartesian coordinates (`.xyz`) for the reconstructed X-ray heavy-atom trimer, vacuum functional panel (`M1`), crystal-frame dielectric scan (`M2`, `ε = 1–78.36`), 6,223-charge Madelung-embedded hybrid (`M3`), and periodic crystal models (`M4`: PBE-D3(BJ) & optB88-vdW) |
+| `periodic/` | Quantum ESPRESSO 7.5 inputs & converged outputs (`pbe_d3bj_relax`, `optb88_vdw_relax`, `pbe_d3bj_ecut70_sp`, `pbe_d3bj_k222_sp`), atom-index map (`btp_cell_atoms.json`), and standalone geometry validator (`check_geometry.py`) |
+| `cluster/` | Two-code PySCF/Psi4 cross-checks (`two_code_crosscheck/`), `def2-TZVPD` basis check (`basis_def2_tzvpd/`), vacuum functional panel (`gas_functionals/`), 6-point crystal-frame dielectric scan (`dielectric_scan/`), 6,223-charge Madelung embedding (`madelung_embedding/`), Boys–Bernardi 3-body BSSE decompositions with all 46 raw single-point JSONs (`three_body_bsse/`), and 1D Colbert–Miller DVR analyses with all 90 raw proton-scan single-point JSONs (`quantum_dvr_1d/`) |
+| `topology_and_adp/` | Multiwfn QTAIM BCP, Hirshfeld, CM5, Bader, and NCI JSON outputs for all 8 electronic states (`qtaim_charges/`), `run_x3.py`, and 293 K crystallographic ADP/TLS analysis (`adp_tls_293K.json`, `cif_adp_check.py`) |
+| `tables/` | Aggregated master summary (`master_summary.json`), all 10 publication markdown tables (main Tables 1–4 and SI Tables S2–S7), and programmatic generator (`make_cgd_tables.py`) |
+| `figures/` | Publication 600-dpi figures (`fig1`–`fig7` and TOC graphic in PNG and PDF) and plotting scripts (`scripts_cgd/`) |
+| `scripts/` | Standalone end-to-end verification suite (`verify_reproducibility.py`) |
+| `structure/` | CCDC 1426073 citation, SHA-256 verification checksum of the deposited CIF (not redistributed), and symmetry-image assembly table |
+| `SHA256SUMS.txt` | Cryptographic SHA-256 manifest for every file in the archive |
 
-## The crystal structure
+---
 
-The structure was determined by Jagadesan et al., *J. Cryst. Growth* 436 (2016) 40–45,
-[doi:10.1016/j.jcrysgro.2015.11.013](https://doi.org/10.1016/j.jcrysgro.2015.11.013), and deposited as CCDC 1426073
-([doi:10.5517/cc1jvycp](https://doi.org/10.5517/cc1jvycp)). The CIF is not redistributed here. Obtain it free of charge
-from the CCDC (https://www.ccdc.cam.ac.uk/structures/), then let the scripts build every model from it. `structure/`
-gives the checksum of the CIF the calculations used.
+## Software Versions
 
-## Licences
+- **Cluster & embedded DFT:** PySCF 2.14.0 (`pyscf-dispersion`, `geomeTRIC 1.1.1`), Psi4 1.11 (`PCMSolver 1.2.3`, `dftd3-python`)
+- **Periodic plane-wave DFT:** Quantum ESPRESSO 7.5 (`pw.x`) with SSSP Efficiency v1.3.0 pseudopotentials (PBE-D3(BJ) and `vdw-df-obk8`)
+- **Electron-density topology & charges:** Multiwfn 3.8 (no-GUI build, 2026.12.3)
 
-- Code in `scripts/`: MIT License (`LICENSE`).
-- Data and documentation: Creative Commons Attribution 4.0 International (`LICENSE-DATA`).
-- Material derived from the CCDC deposition is not covered by these licences.
+---
 
-## How to cite
+## Crystal Structure Provenance (No CIF Redistributed)
 
-Cite the dataset as given in `CITATION.cff`. The DOI will be added at release.
+All calculations originate from the published 293 K crystal structure of Jagadesan et al., *J. Cryst. Growth* **2016**, *436*, 40–45 ([doi:10.1016/j.jcrysgro.2015.11.013](https://doi.org/10.1016/j.jcrysgro.2015.11.013)), deposited at the Cambridge Crystallographic Data Centre as **CCDC 1426073** ([doi:10.5517/cc1jvycp](https://doi.org/10.5517/cc1jvycp)). In accordance with CCDC redistribution terms, the `.cif` file is not included here; download it free of charge from https://www.ccdc.cam.ac.uk/structures/ and verify its SHA-256 checksum against `structure/README.md`.
 
-## Contact
+---
 
-Anantha Raman Lakshmipathi, Rajalakshmi Institute of Technology, Chennai, India (raman3366@gmail.com;
-ORCID [0000-0003-3465-286X](https://orcid.org/0000-0003-3465-286X)).
+## Licences & Citation
+
+- **Code** (`scripts/`, `tables/make_cgd_tables.py`, `figures/scripts_cgd/`, `periodic/check_geometry.py`, `topology_and_adp/*.py`, `cluster/**/*.py`): MIT License (`LICENSE`).
+- **Data and documentation**: Creative Commons Attribution 4.0 International (`LICENSE-DATA`).
+- Material derived from CCDC 1426073 remains subject to CCDC terms.
+- Please cite this dataset as specified in `CITATION.cff`.

@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "code": "pyscf",
+  "pyscf": "2.14.0",
+  "geometry": "gas",
+  "field": "pcm",
+  "geometry_sha256": "a387ea56091ab9386eec80fb2c65b7de9938ee8088271783b61e24139d168e6a",
+  "basis": "6-311++g(d,p)",
+  "xc": "b3lyp",
+  "grid_level": 4,
+  "nao": 853,
+  "nmo": 847,
+  "scf_converged": true,
+  "energy_Ha": -1681.2532149855401,
+  "homo_eV": -6.670940473186871,
+  "lumo_eV": -3.1908396938582757,
+  "gap_eV": 3.480100779328595,
+  "wall_s": 889.73,
+  "threads": 16,
+  "epsilon": 78.3553,
+  "lebedev_order": 29,
+  "pcm_method": "IEF-PCM"
+}

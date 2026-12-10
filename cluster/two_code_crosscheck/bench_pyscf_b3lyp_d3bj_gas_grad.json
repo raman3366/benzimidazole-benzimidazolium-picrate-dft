@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "code": "pyscf",
+  "pyscf": "2.14.0",
+  "step": "bench_pyscf_b3lyp_d3bj_gas_grad",
+  "field": "gas",
+  "xc": "b3lyp",
+  "disp": "d3bj",
+  "basis": "6-311++g(d,p)",
+  "grid_level": 4,
+  "nao": 853,
+  "nmo": 846,
+  "energy_Ha": -1681.309272623878,
+  "dispersion_Ha": -0.10559099977503858,
+  "scf_wall_s": 244.98,
+  "grad_wall_s": 97.01,
+  "total_wall_s": 341.99,
+  "threads": 16,
+  "grad_rms_component_Ha_bohr": 0.0026743121466208533,
+  "grad_rms_atom_Ha_bohr": 0.004632044513245907,
+  "grad_max_component_Ha_bohr": 0.01018494770233056,
+  "grad_max_atom_Ha_bohr": 0.013669809634332617
+}

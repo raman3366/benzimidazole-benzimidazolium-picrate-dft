@@ -1,0 +1,17 @@
+{
+  "geometry": "gas",
+  "field": "gas",
+  "pyscf": "2.14.0",
+  "geometry_sha256": "a387ea56091ab9386eec80fb2c65b7de9938ee8088271783b61e24139d168e6a",
+  "basis": "6-311++g(d,p)",
+  "xc": "b3lyp",
+  "grid_level": 4,
+  "nao": 853,
+  "nmo": 847,
+  "scf_converged": true,
+  "energy_Ha": -1681.2087317214405,
+  "homo_eV": -6.421924180856673,
+  "lumo_eV": -2.6994693887431467,
+  "status": "ok",
+  "reused_from": "gas-geometry-gas-field.json"
+}

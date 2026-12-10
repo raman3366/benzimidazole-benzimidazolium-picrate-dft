@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "code": "psi4",
+  "psi4_version": "1.11",
+  "job": "c7a_p1_gas_N4_H4A_p09",
+  "functional": "b3lyp-d3bj",
+  "basis": "6-311++g(d,p)",
+  "eps": null,
+  "radii_set": null,
+  "n_mm_charges": 0,
+  "nso": 853,
+  "nmo": 853,
+  "energy_Ha": -1681.2964753547542,
+  "homo_eV": -6.288875720499762,
+  "lumo_eV": -2.69131301838702,
+  "wall_s": 994.5
+}

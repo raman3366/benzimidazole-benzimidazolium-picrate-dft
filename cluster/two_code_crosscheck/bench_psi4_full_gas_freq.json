@@ -1,0 +1,11 @@
+{
+  "status": "skipped_no_analytic_hessian",
+  "code": "psi4",
+  "psi4_version": "1.11",
+  "step": "bench_psi4_full_gas_freq",
+  "functional": "b3lyp-d3bj",
+  "fallback_functional": "b3lyp",
+  "error": "Method=b3lyp-d3bj is not available for requested derivative level (reqd=2 > avail=1) under any conditions. See (possibly) https://psicode.org/psi4manual/master/introduction.html#ss-b3lypd3bj.",
+  "fallback_error": "Method=b3lyp is not available for requested derivative level (reqd=2 > avail=1) under any conditions. See (possibly) https://psicode.org/psi4manual/master/introduction.html#ss-b3lyp.",
+  "wall_s": 0.04
+}

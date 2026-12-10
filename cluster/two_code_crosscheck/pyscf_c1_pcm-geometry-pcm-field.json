@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "code": "pyscf",
+  "pyscf": "2.14.0",
+  "geometry": "pcm",
+  "field": "pcm",
+  "geometry_sha256": "b78dd7cc79dbbc4f287ed6a689354de4909f28aad4a7116768acce355b5a6327",
+  "basis": "6-311++g(d,p)",
+  "xc": "b3lyp",
+  "grid_level": 4,
+  "nao": 853,
+  "nmo": 846,
+  "scf_converged": true,
+  "energy_Ha": -1681.2556400489343,
+  "homo_eV": -6.675204201749843,
+  "lumo_eV": -3.1650535476020845,
+  "gap_eV": 3.5101506541477594,
+  "wall_s": 913.02,
+  "threads": 16,
+  "epsilon": 78.3553,
+  "lebedev_order": 29,
+  "pcm_method": "IEF-PCM"
+}

@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "code": "psi4",
+  "psi4_version": "1.11",
+  "step": "psi4_pcm_geom_iefpcm_bondi",
+  "geometry": "pcm",
+  "geometry_sha256": "b78dd7cc79dbbc4f287ed6a689354de4909f28aad4a7116768acce355b5a6327",
+  "natoms": 49,
+  "functional": "b3lyp",
+  "basis": "6-311++g(d,p)",
+  "puream": true,
+  "scf_type": "df",
+  "df_basis_scf": "aug-cc-pvtz-jkfit",
+  "grid": [
+    99,
+    590
+  ],
+  "s_tolerance": 1e-08,
+  "pcm": {
+    "solver": "IEFPCM",
+    "eps": 78.3553,
+    "radii_set": "Bondi",
+    "scaling": true,
+    "area": 0.3
+  },
+  "task": "sp",
+  "nso": 853,
+  "nmo": 853,
+  "energy_Ha": -1681.2522313836569,
+  "homo_eV": -6.718813598662151,
+  "lumo_eV": -3.181783397388362,
+  "gap_eV": 3.5370302012737884,
+  "wall_s": 417.4,
+  "threads": 16
+}

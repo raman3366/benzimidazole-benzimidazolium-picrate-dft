@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "code": "psi4",
+  "psi4_version": "1.11",
+  "job": "c10_psi4_emb_sp_lowdin",
+  "functional": "b3lyp-d3bj",
+  "basis": "6-311++g(d,p)",
+  "eps": null,
+  "radii_set": null,
+  "n_mm_charges": 6223,
+  "nso": 853,
+  "nmo": 853,
+  "energy_Ha": -1681.4030575440352,
+  "homo_eV": -8.138177101781288,
+  "lumo_eV": -4.994594980910732,
+  "wall_s": 257.24
+}

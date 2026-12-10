@@ -1,0 +1,2357 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-09T13:31:16+00:00",
+  "baseline_pyscf_2026_09": {
+    "btp_gas": {
+      "status": "archived_baseline",
+      "energy_Ha": -1681.208731721515,
+      "d_N5_H5_A": 1.0628469223973078,
+      "d_N4_H4A_A": 1.0441813514472778,
+      "dNH_A": 0.01867,
+      "d_N5_O7_A": 2.5825910933617156,
+      "d_N4_N6_A": 2.8470641521684756,
+      "n_imaginary": 0,
+      "lowest_freq_cm1": 5.926992880247376
+    },
+    "btp_pcm": {
+      "status": "archived_baseline",
+      "energy_Ha": -1681.2556400489389,
+      "d_N5_H5_A": 1.0350748597179231,
+      "d_N4_H4A_A": 1.0568897633658787,
+      "dNH_A": -0.02181,
+      "d_N5_O7_A": 2.770416564087702,
+      "d_N4_N6_A": 2.805784864059189,
+      "n_imaginary": 1,
+      "lowest_freq_cm1": -8.443067933571776
+    }
+  },
+  "stage1_c1_and_benchmarks": {
+    "steps_completed": [
+      "bench_psi4_b3lyp_d3bj_gas_grad",
+      "bench_psi4_frag_freq",
+      "bench_psi4_full_gas_freq",
+      "bench_pyscf_b3lyp_d3bj_gas_grad",
+      "bench_pyscf_b3lyp_d3bj_pcm_grad",
+      "psi4_gas_geom_gas_df",
+      "psi4_gas_geom_gas_direct",
+      "psi4_gas_geom_iefpcm_bondi",
+      "psi4_pcm_geom_gas_df",
+      "psi4_pcm_geom_iefpcm_bondi",
+      "psi4_pcm_geom_iefpcm_uff",
+      "pyscf_c1_gas-geometry-gas-field",
+      "pyscf_c1_gas-geometry-pcm-field",
+      "pyscf_c1_pcm-geometry-gas-field",
+      "pyscf_c1_pcm-geometry-pcm-field"
+    ],
+    "pyscf_c1_decomposition_kcal": {
+      "E_total_diff_pcm_minus_gas": -29.4354,
+      "reorg_in_gas_pcmGeom_minus_gasGeom": 3.169,
+      "reorg_in_pcm_pcmGeom_minus_gasGeom": -1.5218,
+      "solv_at_gasGeom": -27.9137,
+      "solv_at_pcmGeom": -32.6044,
+      "repro_err_gas_mHa": 0.0,
+      "repro_err_pcm_mHa": 0.0
+    },
+    "two_code_check": {
+      "gas_abs_diff_psi4_minus_pyscf_mHa": -0.2274,
+      "psi4_nso": 853,
+      "psi4_nmo_gas": 853,
+      "pyscf_nmo_gas": 847,
+      "gas_reorg_psi4_kcal": 3.1312,
+      "gas_reorg_pyscf_kcal": 3.169,
+      "gas_reorg_diff_kcal": -0.0378,
+      "psi4_df_minus_direct_kcal": -0.00859,
+      "df_error_lt_0p1_kcal": true,
+      "psi4_iefpcm_bondi_reorg_kcal": -1.4508,
+      "psi4_iefpcm_bondi_solv_at_pcmGeom_kcal": -30.2849,
+      "psi4_cavity_uff_minus_bondi_kcal": 9.7735
+    },
+    "stage2_projections_16cores": {
+      "pyscf_gas_opt_40steps_min": 228.0,
+      "pyscf_pcm_opt_40steps_min": 581.0,
+      "pyscf_pcm_fd_hessian_294grads_hr": 71.18,
+      "psi4_gas_opt_40steps_min": 194.8
+    },
+    "total_wall_min": 64.15,
+    "status": "done"
+  },
+  "periodic_qe": {
+    "p0_scf": {
+      "status": "done",
+      "path": "periodic/p0_scf_ref.out",
+      "job_done": true,
+      "bfgs_converged": false,
+      "n_scf_steps": 1,
+      "energy_Ry": -1638.02588245,
+      "final_total_force_Ry_bohr": 0.35779,
+      "geometry_error": "periodic/p0_scf_ref.out: no ATOMIC_POSITIONS block"
+    },
+    "p1_relax": {
+      "status": "done",
+      "path": "periodic/pbe_d3bj_relax.out",
+      "job_done": true,
+      "bfgs_converged": true,
+      "n_scf_steps": 81,
+      "energy_Ry": -1638.09504681,
+      "final_total_force_Ry_bohr": 0.00048,
+      "geometry": {
+        "final_coords_flag": true,
+        "N5_O7_A": 2.6403,
+        "N4_N6_A": 2.7605,
+        "N7_O2_A": 2.9072,
+        "BzH_Bz_angle9_deg": 6.0,
+        "N5_H5_A": 1.05175,
+        "N4_H4A_A": 1.07439,
+        "dNH_A": -0.02265,
+        "proton_transfer_suspected": false,
+        "p1_acceptance_passed": false,
+        "p1_acceptance_fails": [
+          "N7...O2 (A)"
+        ]
+      }
+    },
+    "p1_ecut70": {
+      "status": "done",
+      "path": "periodic/pbe_d3bj_ecut70_sp.out",
+      "job_done": true,
+      "bfgs_converged": false,
+      "n_scf_steps": 1,
+      "energy_Ry": -1638.11736067,
+      "final_total_force_Ry_bohr": 0.002354,
+      "geometry_error": "periodic/pbe_d3bj_ecut70_sp.out: no ATOMIC_POSITIONS block"
+    },
+    "p1_k222": {
+      "status": "done",
+      "path": "periodic/pbe_d3bj_k222_sp.out",
+      "job_done": true,
+      "bfgs_converged": false,
+      "n_scf_steps": 1,
+      "energy_Ry": -1638.09502822,
+      "final_total_force_Ry_bohr": 0.000482,
+      "geometry_error": "periodic/pbe_d3bj_k222_sp.out: no ATOMIC_POSITIONS block"
+    },
+    "p1b_optb88": {
+      "status": "running_or_partial",
+      "path": "periodic/optb88_vdw_relax.out",
+      "job_done": false,
+      "bfgs_converged": false,
+      "n_scf_steps": 70,
+      "energy_Ry": -1650.73611627,
+      "final_total_force_Ry_bohr": 0.000902,
+      "geometry": {
+        "final_coords_flag": false,
+        "N5_O7_A": 2.6603,
+        "N4_N6_A": 2.7873,
+        "N7_O2_A": 2.9251,
+        "BzH_Bz_angle9_deg": 5.53,
+        "N5_H5_A": 1.04884,
+        "N4_H4A_A": 1.06812,
+        "dNH_A": -0.01929,
+        "proton_transfer_suspected": false,
+        "p1_acceptance_passed": false,
+        "p1_acceptance_fails": [
+          "N7...O2 (A)"
+        ]
+      }
+    }
+  },
+  "p1_crystal_local": {
+    "gas_sp_Ha": -1681.3072366311849,
+    "pcm_sp_Ha": -1681.3539733927546,
+    "solv_kcal": -29.3278,
+    "e1_bsse": {
+      "status": "done",
+      "geometry": {
+        "natoms": 49,
+        "d_N5_H5_A": 1.05174,
+        "d_H5_O7_A": 1.64676,
+        "d_N5_O7_A": 2.64034,
+        "ang_N5_H5_O7_deg": 155.55,
+        "d_N4_H4A_A": 1.07439,
+        "d_H4A_N6_A": 1.69465,
+        "d_N4_N6_A": 2.76052,
+        "ang_N4_H4A_N6_deg": 170.77,
+        "dNH_A": -0.02265,
+        "BzH_Bz_angle9_deg": 6.0,
+        "proton_transferred": false
+      },
+      "gas_cp_kcal": {
+        "E_int_total_trimer_basis": -106.9392,
+        "pairs_dimer_cp": {
+          "picrate_cation": -87.9075,
+          "cation_neutral": -27.2516,
+          "picrate_neutral": 1.0731
+        },
+        "pairs_trimer_basis": {
+          "picrate_cation": -87.9034,
+          "cation_neutral": -27.2511,
+          "picrate_neutral": 1.0623
+        },
+        "delta_3body_anticooperativity": 7.153
+      },
+      "pcm_vertical_kcal": {
+        "E_int_total": -24.0412,
+        "pairs": {
+          "picrate_cation": -12.188,
+          "cation_neutral": -12.5739,
+          "picrate_neutral": -0.0368
+        },
+        "delta_3body_apparent": 0.7575
+      }
+    },
+    "c7a_dvr": {
+      "status": "done",
+      "dnh0_summary": {
+        "gas_dvr_proton_rigid_dNH0_A": 0.00285,
+        "gas_dvr_proton_rigid_nu5_cm1": 2381.01,
+        "gas_dvr_proton_rigid_nu4_cm1": 2367.63,
+        "gas_dvr_nh_reduced_dNH0_A": 0.00281,
+        "gas_dvr_nh_reduced_nu5_cm1": 2456.91,
+        "gas_dvr_nh_reduced_nu4_cm1": 2442.84,
+        "pcm_dvr_proton_rigid_dNH0_A": -0.03193,
+        "pcm_dvr_proton_rigid_nu5_cm1": 2654.26,
+        "pcm_dvr_proton_rigid_nu4_cm1": 2085.78,
+        "pcm_dvr_nh_reduced_dNH0_A": -0.03232,
+        "pcm_dvr_nh_reduced_nu5_cm1": 2738.83,
+        "pcm_dvr_nh_reduced_nu4_cm1": 2153.99
+      }
+    },
+    "status": "done"
+  },
+  "cluster_stage2_opts": {
+    "c2_gas": {
+      "status": "done",
+      "code": "psi4",
+      "functional": "b3lyp",
+      "disp": null,
+      "basis": "6-311++g(d,p)",
+      "eps": null,
+      "converged": true,
+      "energy_Ha": -1681.208959799133,
+      "d_N5_H5_A": 1.0628,
+      "d_N4_H4A_A": 1.04423,
+      "dNH_A": 0.01857,
+      "d_N5_O7_A": 2.58226,
+      "d_N4_N6_A": 2.84727,
+      "BzH_Bz_angle9_deg": 80.52,
+      "grad_max_comp_Ha_bohr": 7.070027142086488e-05,
+      "grad_rms_comp_Ha_bohr": 1.8818228568477637e-05,
+      "n_imaginary": null,
+      "nh_region_cm1": null,
+      "proton_transferred": false
+    },
+    "c2_pcm_plus": {
+      "status": "pending"
+    },
+    "c2_pcm_minus": {
+      "status": "pending"
+    },
+    "c3_gas": {
+      "status": "done",
+      "code": "psi4",
+      "functional": "b3lyp-d3bj",
+      "disp": null,
+      "basis": "6-311++g(d,p)",
+      "eps": null,
+      "converged": true,
+      "energy_Ha": -1681.316278614301,
+      "d_N5_H5_A": 1.06174,
+      "d_N4_H4A_A": 1.04424,
+      "dNH_A": 0.0175,
+      "d_N5_O7_A": 2.56445,
+      "d_N4_N6_A": 2.79932,
+      "BzH_Bz_angle9_deg": 54.15,
+      "grad_max_comp_Ha_bohr": 4.54625304464819e-05,
+      "grad_rms_comp_Ha_bohr": 1.4346429424518703e-05,
+      "n_imaginary": null,
+      "nh_region_cm1": null,
+      "proton_transferred": false
+    },
+    "c3_pcm": {
+      "status": "pending"
+    },
+    "c4_gas": {
+      "status": "done",
+      "code": "pyscf",
+      "functional": "cam_b3lyp",
+      "disp": "d3bj",
+      "basis": "6-311++g(d,p)",
+      "eps": null,
+      "converged": true,
+      "energy_Ha": -1680.50725311579,
+      "d_N5_H5_A": 1.06353,
+      "d_N4_H4A_A": 1.04262,
+      "dNH_A": 0.02091,
+      "d_N5_O7_A": 2.55109,
+      "d_N4_N6_A": 2.80443,
+      "BzH_Bz_angle9_deg": 55.74,
+      "grad_max_comp_Ha_bohr": 9.9911e-06,
+      "grad_rms_comp_Ha_bohr": 1.6133728275300303e-06,
+      "n_imaginary": null,
+      "nh_region_cm1": null,
+      "proton_transferred": false
+    },
+    "c4_pcm": {
+      "status": "pending"
+    },
+    "c5_gas": {
+      "status": "pending"
+    },
+    "c5_pcm": {
+      "status": "pending"
+    }
+  },
+  "c3r_cavity": {
+    "status": "pending"
+  },
+  "b1_tzvpd": {
+    "status": "done",
+    "source": "pyscf_def2_tzvpd",
+    "c3_gas_energy_Ha": -1681.5190329255424,
+    "c3_gas_grad_max_Ha_bohr": 0.004536651940638048,
+    "c3_gas_grad_rms_Ha_bohr": 0.0014235731733263893,
+    "p1_crystal_gas_Ha": -1681.5091809973292,
+    "p1_crystal_pcm_Ha": -1681.557272275887,
+    "p1_crystal_solv_kcal": -30.1777,
+    "c3_pcm_energy_Ha": null
+  },
+  "c6_relaxed_eps_scan": {
+    "status": "insufficient_points",
+    "n_points": 1
+  },
+  "c6c_crystal_eps_scan": {
+    "status": "crossover_found",
+    "n_points": 6,
+    "crossings": [
+      {
+        "eps_star_onsager": 1.6451,
+        "eps_star_linear": 1.7518,
+        "f_onsager_star": 0.30073,
+        "f_cpcm_star": 0.39214,
+        "bracket_eps": [
+          1.0,
+          2.0
+        ],
+        "bracket_dNH_A": [
+          0.00921,
+          -0.00304
+        ]
+      }
+    ],
+    "curve": [
+      {
+        "eps": 1.0,
+        "f_onsager": 0.0,
+        "f_cpcm": 0.0,
+        "dNH_A": 0.00921
+      },
+      {
+        "eps": 2.0,
+        "f_onsager": 0.4,
+        "f_cpcm": 0.5,
+        "dNH_A": -0.00304
+      },
+      {
+        "eps": 3.0,
+        "f_onsager": 0.57143,
+        "f_cpcm": 0.66667,
+        "dNH_A": -0.00721
+      },
+      {
+        "eps": 4.0,
+        "f_onsager": 0.66667,
+        "f_cpcm": 0.75,
+        "dNH_A": -0.0093
+      },
+      {
+        "eps": 10.0,
+        "f_onsager": 0.85714,
+        "f_cpcm": 0.9,
+        "dNH_A": -0.01315
+      },
+      {
+        "eps": 78.3553,
+        "f_onsager": 0.98098,
+        "f_cpcm": 0.98724,
+        "dNH_A": -0.01549
+      }
+    ]
+  },
+  "c7a_1d_dvr": {
+    "status": "done_c3_gas",
+    "geometry": {
+      "natoms": 49,
+      "d_N5_H5_A": 1.06174,
+      "d_H5_O7_A": 1.54271,
+      "d_N5_O7_A": 2.56445,
+      "ang_N5_H5_O7_deg": 159.53,
+      "d_N4_H4A_A": 1.04424,
+      "d_H4A_N6_A": 1.76746,
+      "d_N4_N6_A": 2.79932,
+      "ang_N4_H4A_N6_deg": 168.87,
+      "dNH_A": 0.0175,
+      "BzH_Bz_angle9_deg": 54.15,
+      "proton_transferred": false
+    },
+    "dnh0_summary": {
+      "gas_dvr_proton_rigid_dNH0_A": 0.02512,
+      "gas_dvr_proton_rigid_nu5_cm1": 2151.71,
+      "gas_dvr_proton_rigid_nu4_cm1": 2528.27,
+      "gas_dvr_nh_reduced_dNH0_A": 0.02533,
+      "gas_dvr_nh_reduced_nu5_cm1": 2223.0,
+      "gas_dvr_nh_reduced_nu4_cm1": 2608.67
+    }
+  },
+  "e1_bsse": {
+    "status": "done_c3_gas",
+    "geometries": {
+      "c3_gas": {
+        "geometry": {
+          "natoms": 49,
+          "d_N5_H5_A": 1.06174,
+          "d_H5_O7_A": 1.54271,
+          "d_N5_O7_A": 2.56445,
+          "ang_N5_H5_O7_deg": 159.53,
+          "d_N4_H4A_A": 1.04424,
+          "d_H4A_N6_A": 1.76746,
+          "d_N4_N6_A": 2.79932,
+          "ang_N4_H4A_N6_deg": 168.87,
+          "dNH_A": 0.0175,
+          "BzH_Bz_angle9_deg": 54.15,
+          "proton_transferred": false
+        },
+        "gas_cp_kcal": {
+          "E_int_total_trimer_basis": -109.7379,
+          "pairs_dimer_cp": {
+            "picrate_cation": -91.6656,
+            "cation_neutral": -27.4471,
+            "picrate_neutral": 2.3261
+          },
+          "pairs_trimer_basis": {
+            "picrate_cation": -91.6629,
+            "cation_neutral": -27.4363,
+            "picrate_neutral": 2.3089
+          },
+          "delta_3body_anticooperativity": 7.0523
+        },
+        "pcm_vertical_kcal": {
+          "E_int_total": -23.5342,
+          "pairs": {
+            "picrate_cation": -12.8003,
+            "cation_neutral": -11.296,
+            "picrate_neutral": -0.025
+          },
+          "delta_3body_apparent": 0.5871
+        }
+      }
+    }
+  },
+  "c10_embedded": {
+    "status": "done_lowdin",
+    "source_qe": "p1_restart.out",
+    "models": {
+      "lowdin": {
+        "pyscf_hopt": {
+          "status": "done",
+          "code": "pyscf",
+          "functional": "b3lyp",
+          "disp": "d3bj",
+          "basis": "6-311++g(d,p)",
+          "eps": null,
+          "converged": true,
+          "energy_Ha": -1681.4027204935471,
+          "d_N5_H5_A": 1.03664,
+          "d_N4_H4A_A": 1.05215,
+          "dNH_A": -0.01551,
+          "d_N5_O7_A": 2.64034,
+          "d_N4_N6_A": 2.76052,
+          "BzH_Bz_angle9_deg": 6.0,
+          "grad_max_comp_Ha_bohr": 3.129536797761667e-05,
+          "grad_rms_comp_Ha_bohr": 6.212258620891415e-06,
+          "n_imaginary": null,
+          "nh_region_cm1": null,
+          "proton_transferred": false
+        },
+        "psi4_sp_Ha": -1681.4030575440352,
+        "psi4_homo_eV": -8.138177101781288
+      }
+    }
+  },
+  "c11a_tetramer": {
+    "status": "pending"
+  },
+  "x3_multiwfn": {
+    "baseline_gas": {
+      "status": "done",
+      "bcps": {
+        "n_total_bcps": 57,
+        "selected": {
+          "N5_H5": {
+            "cp_index": 89,
+            "atoms_0based": [
+              32,
+              33
+            ],
+            "pos_A": [
+              1.252962832359,
+              0.216101159668,
+              0.735611559969
+            ],
+            "rho_au": 0.2850662927,
+            "laplacian_au": -1.543554267,
+            "G_au": 0.04366464755,
+            "V_au": -0.4732178618,
+            "H_au": -0.4295532142,
+            "neg_G_over_V": 0.09227,
+            "E_HB_Espinosa_kcal": -148.474,
+            "ellipticity": 0.02474,
+            "ELF": 0.9850504804,
+            "sign_l2_rho_au": -0.2850662927
+          },
+          "H5_O7": {
+            "cp_index": 90,
+            "atoms_0based": [
+              33,
+              17
+            ],
+            "pos_A": [
+              1.730144041076,
+              0.67561856848,
+              1.024591389759
+            ],
+            "rho_au": 0.06297926133,
+            "laplacian_au": 0.1626491404,
+            "G_au": 0.05402995658,
+            "V_au": -0.06739762805,
+            "H_au": -0.01336767147,
+            "neg_G_over_V": 0.80166,
+            "E_HB_Espinosa_kcal": -21.146,
+            "ellipticity": 0.026071,
+            "ELF": 0.2190942668,
+            "sign_l2_rho_au": -0.06297926133
+          },
+          "N4_H4A": {
+            "cp_index": 78,
+            "atoms_0based": [
+              31,
+              30
+            ],
+            "pos_A": [
+              -1.021865702342,
+              -2.004656921784,
+              -1.183180902388
+            ],
+            "rho_au": 0.3041652053,
+            "laplacian_au": -1.625361534,
+            "G_au": 0.04419568236,
+            "V_au": -0.4947317483,
+            "H_au": -0.4505360659,
+            "neg_G_over_V": 0.08933,
+            "E_HB_Espinosa_kcal": -155.224,
+            "ellipticity": 0.031435,
+            "ELF": 0.9876296674,
+            "sign_l2_rho_au": -0.3041652053
+          },
+          "H4A_N6": {
+            "cp_index": 73,
+            "atoms_0based": [
+              46,
+              31
+            ],
+            "pos_A": [
+              -1.435900338227,
+              -2.296041924682,
+              -1.847413222773
+            ],
+            "rho_au": 0.04221469119,
+            "laplacian_au": 0.09725995303,
+            "G_au": 0.02932691887,
+            "V_au": -0.03433884948,
+            "H_au": -0.00501193061,
+            "neg_G_over_V": 0.85404,
+            "E_HB_Espinosa_kcal": -10.774,
+            "ellipticity": 0.026698,
+            "ELF": 0.2005828113,
+            "sign_l2_rho_au": -0.04221469119
+          }
+        }
+      },
+      "fragment_charges": {
+        "hirshfeld": {
+          "picrate": -0.67439,
+          "cation": 0.48689,
+          "neutral": 0.1875,
+          "total": -0.0
+        },
+        "cm5": {
+          "picrate": -0.72807,
+          "cation": 0.56757,
+          "neutral": 0.1605,
+          "total": -0.0
+        },
+        "qtaim_bader": {
+          "picrate": -0.91989,
+          "cation": 0.85225,
+          "neutral": 0.06763,
+          "total": 0.0
+        }
+      },
+      "nci_hbond_spikes": {
+        "n_grid_points": 1769292,
+        "attractive_spikes": [
+          {
+            "sign_l2_rho_au": -0.0655,
+            "min_RDG": 0.2826,
+            "n_points": 340,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0625,
+            "min_RDG": 0.0944,
+            "n_points": 369,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0605,
+            "min_RDG": 0.1661,
+            "n_points": 406,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0555,
+            "min_RDG": 0.296,
+            "n_points": 467,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0415,
+            "min_RDG": 0.1447,
+            "n_points": 631,
+            "type": "attractive_hbond"
+          }
+        ],
+        "all_spikes": [
+          {
+            "sign_l2_rho_au": -0.0655,
+            "min_RDG": 0.2826,
+            "n_points": 340,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0625,
+            "min_RDG": 0.0944,
+            "n_points": 369,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0605,
+            "min_RDG": 0.1661,
+            "n_points": 406,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0555,
+            "min_RDG": 0.296,
+            "n_points": 467,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0415,
+            "min_RDG": 0.1447,
+            "n_points": 631,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0125,
+            "min_RDG": 0.0787,
+            "n_points": 3214,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": -0.0045,
+            "min_RDG": 0.1387,
+            "n_points": 9704,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0025,
+            "min_RDG": 0.2058,
+            "n_points": 16336,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0085,
+            "min_RDG": 0.1668,
+            "n_points": 4401,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0145,
+            "min_RDG": 0.0758,
+            "n_points": 2394,
+            "type": "steric"
+          },
+          {
+            "sign_l2_rho_au": 0.0455,
+            "min_RDG": 0.2933,
+            "n_points": 689,
+            "type": "steric"
+          },
+          {
+            "sign_l2_rho_au": 0.0495,
+            "min_RDG": 0.2519,
+            "n_points": 669,
+            "type": "steric"
+          }
+        ],
+        "local_hbond_spikes": {
+          "H5_O7": {
+            "sign_l2_rho_au": -0.06256,
+            "min_RDG": 0.0944,
+            "n_local_pts": 42
+          },
+          "H4A_N6": {
+            "sign_l2_rho_au": -0.04179,
+            "min_RDG": 0.1447,
+            "n_local_pts": 50
+          }
+        }
+      }
+    },
+    "baseline_pcm": {
+      "status": "done",
+      "bcps": {
+        "n_total_bcps": 57,
+        "selected": {
+          "N5_H5": {
+            "cp_index": 88,
+            "atoms_0based": [
+              32,
+              33
+            ],
+            "pos_A": [
+              0.794370333564,
+              0.627028549479,
+              1.137223790344
+            ],
+            "rho_au": 0.3118188491,
+            "laplacian_au": -1.742893561,
+            "G_au": 0.03987826932,
+            "V_au": -0.5154799288,
+            "H_au": -0.4756016595,
+            "neg_G_over_V": 0.07736,
+            "E_HB_Espinosa_kcal": -161.734,
+            "ellipticity": 0.029411,
+            "ELF": 0.9906999036,
+            "sign_l2_rho_au": -0.3118188491
+          },
+          "H5_O7": {
+            "cp_index": 90,
+            "atoms_0based": [
+              33,
+              17
+            ],
+            "pos_A": [
+              1.276324952457,
+              1.165177724298,
+              1.55294444161
+            ],
+            "rho_au": 0.03664991807,
+            "laplacian_au": 0.1277589531,
+            "G_au": 0.03218551262,
+            "V_au": -0.03243128696,
+            "H_au": -0.000245774347,
+            "neg_G_over_V": 0.99242,
+            "E_HB_Espinosa_kcal": -10.175,
+            "ellipticity": 0.016435,
+            "ELF": 0.1150864107,
+            "sign_l2_rho_au": -0.03664991807
+          },
+          "N4_H4A": {
+            "cp_index": 79,
+            "atoms_0based": [
+              31,
+              30
+            ],
+            "pos_A": [
+              -1.221856581254,
+              -1.335242850286,
+              -1.256413550319
+            ],
+            "rho_au": 0.2921422064,
+            "laplacian_au": -1.554120952,
+            "G_au": 0.04341382932,
+            "V_au": -0.4753578965,
+            "H_au": -0.4319440672,
+            "neg_G_over_V": 0.09133,
+            "E_HB_Espinosa_kcal": -149.146,
+            "ellipticity": 0.028279,
+            "ELF": 0.9863633311,
+            "sign_l2_rho_au": -0.2921422064
+          },
+          "H4A_N6": {
+            "cp_index": 78,
+            "atoms_0based": [
+              46,
+              31
+            ],
+            "pos_A": [
+              -1.579970398155,
+              -1.551768234086,
+              -1.944653294897
+            ],
+            "rho_au": 0.04803991803,
+            "laplacian_au": 0.09666985775,
+            "G_au": 0.03258123682,
+            "V_au": -0.04099500919,
+            "H_au": -0.008413772376,
+            "neg_G_over_V": 0.79476,
+            "E_HB_Espinosa_kcal": -12.862,
+            "ellipticity": 0.045733,
+            "ELF": 0.2382733628,
+            "sign_l2_rho_au": -0.04803991803
+          }
+        }
+      },
+      "fragment_charges": {
+        "hirshfeld": {
+          "picrate": -0.77905,
+          "cation": 0.5672,
+          "neutral": 0.21186,
+          "total": -0.0
+        },
+        "cm5": {
+          "picrate": -0.81197,
+          "cation": 0.63109,
+          "neutral": 0.18089,
+          "total": 0.0
+        },
+        "qtaim_bader": {
+          "picrate": -0.95462,
+          "cation": 0.87639,
+          "neutral": 0.07823,
+          "total": 0.0
+        }
+      },
+      "nci_hbond_spikes": {
+        "n_grid_points": 1781760,
+        "attractive_spikes": [
+          {
+            "sign_l2_rho_au": -0.0475,
+            "min_RDG": 0.1332,
+            "n_points": 473,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0375,
+            "min_RDG": 0.1925,
+            "n_points": 672,
+            "type": "attractive_hbond"
+          }
+        ],
+        "all_spikes": [
+          {
+            "sign_l2_rho_au": -0.0475,
+            "min_RDG": 0.1332,
+            "n_points": 473,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0375,
+            "min_RDG": 0.1925,
+            "n_points": 672,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0145,
+            "min_RDG": 0.1155,
+            "n_points": 2324,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": -0.0085,
+            "min_RDG": 0.1148,
+            "n_points": 4357,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": -0.0015,
+            "min_RDG": 0.1775,
+            "n_points": 29700,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0015,
+            "min_RDG": 0.1833,
+            "n_points": 24516,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0095,
+            "min_RDG": 0.1318,
+            "n_points": 3328,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0135,
+            "min_RDG": 0.0366,
+            "n_points": 2237,
+            "type": "steric"
+          },
+          {
+            "sign_l2_rho_au": 0.0465,
+            "min_RDG": 0.2649,
+            "n_points": 617,
+            "type": "steric"
+          }
+        ],
+        "local_hbond_spikes": {
+          "H5_O7": {
+            "sign_l2_rho_au": -0.03707,
+            "min_RDG": 0.1925,
+            "n_local_pts": 31
+          },
+          "H4A_N6": {
+            "sign_l2_rho_au": -0.04728,
+            "min_RDG": 0.1332,
+            "n_local_pts": 48
+          }
+        }
+      }
+    },
+    "c10_emb_hopt_lowdin": {
+      "status": "done",
+      "bcps": {
+        "n_total_bcps": 59,
+        "selected": {
+          "N5_H5": {
+            "cp_index": 90,
+            "atoms_0based": [
+              32,
+              33
+            ],
+            "pos_A": [
+              0.975792937053,
+              0.52235757875,
+              0.870250733874
+            ],
+            "rho_au": 0.3094365549,
+            "laplacian_au": -1.743195588,
+            "G_au": 0.042162375,
+            "V_au": -0.520123647,
+            "H_au": -0.477961272,
+            "neg_G_over_V": 0.08106,
+            "E_HB_Espinosa_kcal": -163.191,
+            "ellipticity": 0.027929,
+            "ELF": 0.9893496627,
+            "sign_l2_rho_au": -0.3094365549
+          },
+          "H5_O7": {
+            "cp_index": 92,
+            "atoms_0based": [
+              33,
+              17
+            ],
+            "pos_A": [
+              1.441366314415,
+              0.996385167449,
+              1.270839466506
+            ],
+            "rho_au": 0.04745598719,
+            "laplacian_au": 0.154956746,
+            "G_au": 0.04292935499,
+            "V_au": -0.04711952346,
+            "H_au": -0.004190168474,
+            "neg_G_over_V": 0.91107,
+            "E_HB_Espinosa_kcal": -14.784,
+            "ellipticity": 0.017387,
+            "ELF": 0.1474899296,
+            "sign_l2_rho_au": -0.04745598719
+          },
+          "N4_H4A": {
+            "cp_index": 79,
+            "atoms_0based": [
+              31,
+              30
+            ],
+            "pos_A": [
+              -1.476717480199,
+              -1.439806966766,
+              -1.084938452528
+            ],
+            "rho_au": 0.2964833023,
+            "laplacian_au": -1.58041621,
+            "G_au": 0.04552203425,
+            "V_au": -0.4861481211,
+            "H_au": -0.4406260869,
+            "neg_G_over_V": 0.09364,
+            "E_HB_Espinosa_kcal": -152.531,
+            "ellipticity": 0.028354,
+            "ELF": 0.9857355007,
+            "sign_l2_rho_au": -0.2964833023
+          },
+          "H4A_N6": {
+            "cp_index": 77,
+            "atoms_0based": [
+              46,
+              31
+            ],
+            "pos_A": [
+              -1.850882727583,
+              -1.615249563856,
+              -1.759180692829
+            ],
+            "rho_au": 0.0518162252,
+            "laplacian_au": 0.1032047636,
+            "G_au": 0.03611476354,
+            "V_au": -0.04642833618,
+            "H_au": -0.01031357264,
+            "neg_G_over_V": 0.77786,
+            "E_HB_Espinosa_kcal": -14.567,
+            "ellipticity": 0.054367,
+            "ELF": 0.246790674,
+            "sign_l2_rho_au": -0.0518162252
+          }
+        }
+      },
+      "fragment_charges": {
+        "hirshfeld": {
+          "picrate": -0.74822,
+          "cation": 0.53334,
+          "neutral": 0.21488,
+          "total": 0.0
+        },
+        "cm5": {
+          "picrate": -0.79025,
+          "cation": 0.60879,
+          "neutral": 0.18146,
+          "total": -0.0
+        },
+        "qtaim_bader": {
+          "picrate": -0.94768,
+          "cation": 0.86768,
+          "neutral": 0.08,
+          "total": 0.0
+        }
+      },
+      "nci_hbond_spikes": {
+        "n_grid_points": 1771077,
+        "attractive_spikes": [
+          {
+            "sign_l2_rho_au": -0.0545,
+            "min_RDG": 0.2972,
+            "n_points": 417,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0515,
+            "min_RDG": 0.1205,
+            "n_points": 408,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0435,
+            "min_RDG": 0.2782,
+            "n_points": 525,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0165,
+            "min_RDG": 0.0432,
+            "n_points": 1954,
+            "type": "attractive_hbond"
+          }
+        ],
+        "all_spikes": [
+          {
+            "sign_l2_rho_au": -0.0545,
+            "min_RDG": 0.2972,
+            "n_points": 417,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0515,
+            "min_RDG": 0.1205,
+            "n_points": 408,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0435,
+            "min_RDG": 0.2782,
+            "n_points": 525,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0165,
+            "min_RDG": 0.0432,
+            "n_points": 1954,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0065,
+            "min_RDG": 0.0502,
+            "n_points": 5906,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": -0.0035,
+            "min_RDG": 0.1532,
+            "n_points": 11713,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0005,
+            "min_RDG": 0.2288,
+            "n_points": 732216,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0035,
+            "min_RDG": 0.1458,
+            "n_points": 10255,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0065,
+            "min_RDG": 0.2466,
+            "n_points": 5281,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0135,
+            "min_RDG": 0.0809,
+            "n_points": 2303,
+            "type": "steric"
+          },
+          {
+            "sign_l2_rho_au": 0.0475,
+            "min_RDG": 0.2224,
+            "n_points": 627,
+            "type": "steric"
+          },
+          {
+            "sign_l2_rho_au": 0.0495,
+            "min_RDG": 0.2146,
+            "n_points": 619,
+            "type": "steric"
+          }
+        ],
+        "local_hbond_spikes": {
+          "H5_O7": {
+            "sign_l2_rho_au": -0.047,
+            "min_RDG": 0.1714,
+            "n_local_pts": 32
+          },
+          "H4A_N6": {
+            "sign_l2_rho_au": -0.05168,
+            "min_RDG": 0.1205,
+            "n_local_pts": 52
+          }
+        }
+      }
+    },
+    "c2_gas": {
+      "status": "done",
+      "bcps": {
+        "n_total_bcps": 57,
+        "selected": {
+          "N5_H5": {
+            "cp_index": 89,
+            "atoms_0based": [
+              32,
+              33
+            ],
+            "pos_A": [
+              1.252729669802,
+              0.216172106379,
+              0.735757860483
+            ],
+            "rho_au": 0.2850862048,
+            "laplacian_au": -1.54403566,
+            "G_au": 0.04368769178,
+            "V_au": -0.4733842985,
+            "H_au": -0.4296966067,
+            "neg_G_over_V": 0.09229,
+            "E_HB_Espinosa_kcal": -148.527,
+            "ellipticity": 0.02471,
+            "ELF": 0.9850383684,
+            "sign_l2_rho_au": -0.2850862048
+          },
+          "H5_O7": {
+            "cp_index": 90,
+            "atoms_0based": [
+              33,
+              17
+            ],
+            "pos_A": [
+              1.730095710216,
+              0.675352421327,
+              1.024436727337
+            ],
+            "rho_au": 0.06304033504,
+            "laplacian_au": 0.1626923953,
+            "G_au": 0.05408344164,
+            "V_au": -0.06749378445,
+            "H_au": -0.01341034281,
+            "neg_G_over_V": 0.80131,
+            "E_HB_Espinosa_kcal": -21.176,
+            "ellipticity": 0.026094,
+            "ELF": 0.2193086223,
+            "sign_l2_rho_au": -0.06304033504
+          },
+          "N4_H4A": {
+            "cp_index": 77,
+            "atoms_0based": [
+              31,
+              30
+            ],
+            "pos_A": [
+              -1.021062467859,
+              -2.005618492453,
+              -1.183169852048
+            ],
+            "rho_au": 0.3041147871,
+            "laplacian_au": -1.624968577,
+            "G_au": 0.04418680618,
+            "V_au": -0.4946157566,
+            "H_au": -0.4504289504,
+            "neg_G_over_V": 0.08934,
+            "E_HB_Espinosa_kcal": -155.188,
+            "ellipticity": 0.031427,
+            "ELF": 0.9876278231,
+            "sign_l2_rho_au": -0.3041147871
+          },
+          "H4A_N6": {
+            "cp_index": 73,
+            "atoms_0based": [
+              46,
+              31
+            ],
+            "pos_A": [
+              -1.435269090567,
+              -2.29707777007,
+              -1.847344617413
+            ],
+            "rho_au": 0.04220343749,
+            "laplacian_au": 0.09723523161,
+            "G_au": 0.02931992213,
+            "V_au": -0.03433103635,
+            "H_au": -0.005011114224,
+            "neg_G_over_V": 0.85404,
+            "E_HB_Espinosa_kcal": -10.772,
+            "ellipticity": 0.026663,
+            "ELF": 0.2005168072,
+            "sign_l2_rho_au": -0.04220343749
+          }
+        }
+      },
+      "fragment_charges": {
+        "hirshfeld": {
+          "picrate": -0.67418,
+          "cation": 0.48673,
+          "neutral": 0.18745,
+          "total": -0.0
+        },
+        "cm5": {
+          "picrate": -0.7279,
+          "cation": 0.56744,
+          "neutral": 0.16046,
+          "total": -0.0
+        },
+        "qtaim_bader": {
+          "picrate": -0.9197,
+          "cation": 0.85214,
+          "neutral": 0.06756,
+          "total": 0.0
+        }
+      },
+      "nci_hbond_spikes": {
+        "n_grid_points": 1769292,
+        "attractive_spikes": [
+          {
+            "sign_l2_rho_au": -0.0655,
+            "min_RDG": 0.2806,
+            "n_points": 339,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0625,
+            "min_RDG": 0.0962,
+            "n_points": 360,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0605,
+            "min_RDG": 0.1645,
+            "n_points": 389,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0555,
+            "min_RDG": 0.2962,
+            "n_points": 469,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0415,
+            "min_RDG": 0.1462,
+            "n_points": 639,
+            "type": "attractive_hbond"
+          }
+        ],
+        "all_spikes": [
+          {
+            "sign_l2_rho_au": -0.0655,
+            "min_RDG": 0.2806,
+            "n_points": 339,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0625,
+            "min_RDG": 0.0962,
+            "n_points": 360,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0605,
+            "min_RDG": 0.1645,
+            "n_points": 389,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0555,
+            "min_RDG": 0.2962,
+            "n_points": 469,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0415,
+            "min_RDG": 0.1462,
+            "n_points": 639,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0125,
+            "min_RDG": 0.077,
+            "n_points": 3251,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": -0.0045,
+            "min_RDG": 0.1479,
+            "n_points": 9680,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0025,
+            "min_RDG": 0.2004,
+            "n_points": 16313,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0085,
+            "min_RDG": 0.1607,
+            "n_points": 4408,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0145,
+            "min_RDG": 0.0786,
+            "n_points": 2416,
+            "type": "steric"
+          },
+          {
+            "sign_l2_rho_au": 0.0455,
+            "min_RDG": 0.2938,
+            "n_points": 672,
+            "type": "steric"
+          },
+          {
+            "sign_l2_rho_au": 0.0495,
+            "min_RDG": 0.2514,
+            "n_points": 665,
+            "type": "steric"
+          }
+        ],
+        "local_hbond_spikes": {
+          "H5_O7": {
+            "sign_l2_rho_au": -0.06263,
+            "min_RDG": 0.0962,
+            "n_local_pts": 42
+          },
+          "H4A_N6": {
+            "sign_l2_rho_au": -0.04176,
+            "min_RDG": 0.1462,
+            "n_local_pts": 50
+          }
+        }
+      }
+    },
+    "c3_gas": {
+      "status": "done",
+      "bcps": {
+        "n_total_bcps": 60,
+        "selected": {
+          "N5_H5": {
+            "cp_index": 92,
+            "atoms_0based": [
+              32,
+              33
+            ],
+            "pos_A": [
+              1.555055698855,
+              0.193015878312,
+              0.461661024177
+            ],
+            "rho_au": 0.2859036289,
+            "laplacian_au": -1.546752401,
+            "G_au": 0.04470177411,
+            "V_au": -0.4760916485,
+            "H_au": -0.4313898744,
+            "neg_G_over_V": 0.09389,
+            "E_HB_Espinosa_kcal": -149.376,
+            "ellipticity": 0.024509,
+            "ELF": 0.9844932608,
+            "sign_l2_rho_au": -0.2859036289
+          },
+          "H5_O7": {
+            "cp_index": 94,
+            "atoms_0based": [
+              33,
+              17
+            ],
+            "pos_A": [
+              1.993413243944,
+              0.607237699888,
+              0.848043820661
+            ],
+            "rho_au": 0.06510024088,
+            "laplacian_au": 0.1650930273,
+            "G_au": 0.05585207659,
+            "V_au": -0.07043089635,
+            "H_au": -0.01457881976,
+            "neg_G_over_V": 0.79301,
+            "E_HB_Espinosa_kcal": -22.098,
+            "ellipticity": 0.031957,
+            "ELF": 0.2267302084,
+            "sign_l2_rho_au": -0.06510024088
+          },
+          "N4_H4A": {
+            "cp_index": 84,
+            "atoms_0based": [
+              31,
+              30
+            ],
+            "pos_A": [
+              -0.588014478356,
+              -1.861262176921,
+              -1.783643465881
+            ],
+            "rho_au": 0.3039474098,
+            "laplacian_au": -1.626094254,
+            "G_au": 0.04515290868,
+            "V_au": -0.4968293808,
+            "H_au": -0.4516764721,
+            "neg_G_over_V": 0.09088,
+            "E_HB_Espinosa_kcal": -155.883,
+            "ellipticity": 0.030929,
+            "ELF": 0.9870646728,
+            "sign_l2_rho_au": -0.3039474098
+          },
+          "H4A_N6": {
+            "cp_index": 83,
+            "atoms_0based": [
+              46,
+              31
+            ],
+            "pos_A": [
+              -1.040968343876,
+              -2.163140953469,
+              -2.392950319674
+            ],
+            "rho_au": 0.04575950865,
+            "laplacian_au": 0.1024433531,
+            "G_au": 0.03234514921,
+            "V_au": -0.03907946014,
+            "H_au": -0.006734310929,
+            "neg_G_over_V": 0.82768,
+            "E_HB_Espinosa_kcal": -12.261,
+            "ellipticity": 0.034291,
+            "ELF": 0.2125307628,
+            "sign_l2_rho_au": -0.04575950865
+          }
+        }
+      },
+      "fragment_charges": {
+        "hirshfeld": {
+          "picrate": -0.65754,
+          "cation": 0.46633,
+          "neutral": 0.19121,
+          "total": 0.0
+        },
+        "cm5": {
+          "picrate": -0.71554,
+          "cation": 0.55341,
+          "neutral": 0.16214,
+          "total": 0.0
+        },
+        "qtaim_bader": {
+          "picrate": -0.9173,
+          "cation": 0.84741,
+          "neutral": 0.06988,
+          "total": -0.0
+        }
+      },
+      "nci_hbond_spikes": {
+        "n_grid_points": 1770720,
+        "attractive_spikes": [
+          {
+            "sign_l2_rho_au": -0.0635,
+            "min_RDG": 0.1333,
+            "n_points": 390,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0585,
+            "min_RDG": 0.2625,
+            "n_points": 407,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0455,
+            "min_RDG": 0.0639,
+            "n_points": 629,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0155,
+            "min_RDG": 0.0803,
+            "n_points": 2458,
+            "type": "attractive_hbond"
+          }
+        ],
+        "all_spikes": [
+          {
+            "sign_l2_rho_au": -0.0635,
+            "min_RDG": 0.1333,
+            "n_points": 390,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0585,
+            "min_RDG": 0.2625,
+            "n_points": 407,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0455,
+            "min_RDG": 0.0639,
+            "n_points": 629,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0155,
+            "min_RDG": 0.0803,
+            "n_points": 2458,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0075,
+            "min_RDG": 0.0435,
+            "n_points": 5781,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": -0.0035,
+            "min_RDG": 0.0823,
+            "n_points": 13130,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0025,
+            "min_RDG": 0.0343,
+            "n_points": 16880,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0085,
+            "min_RDG": 0.1466,
+            "n_points": 4528,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0215,
+            "min_RDG": 0.0353,
+            "n_points": 1631,
+            "type": "steric"
+          },
+          {
+            "sign_l2_rho_au": 0.0455,
+            "min_RDG": 0.2644,
+            "n_points": 703,
+            "type": "steric"
+          },
+          {
+            "sign_l2_rho_au": 0.0475,
+            "min_RDG": 0.286,
+            "n_points": 662,
+            "type": "steric"
+          },
+          {
+            "sign_l2_rho_au": 0.0495,
+            "min_RDG": 0.1982,
+            "n_points": 698,
+            "type": "steric"
+          }
+        ],
+        "local_hbond_spikes": {
+          "H5_O7": {
+            "sign_l2_rho_au": -0.06356,
+            "min_RDG": 0.1333,
+            "n_local_pts": 44
+          },
+          "H4A_N6": {
+            "sign_l2_rho_au": -0.04554,
+            "min_RDG": 0.0639,
+            "n_local_pts": 55
+          }
+        }
+      }
+    },
+    "c4_gas": {
+      "status": "done",
+      "bcps": {
+        "n_total_bcps": 58,
+        "selected": {
+          "N5_H5": {
+            "cp_index": 93,
+            "atoms_0based": [
+              32,
+              33
+            ],
+            "pos_A": [
+              1.545946483785,
+              0.200200306484,
+              0.48854548802
+            ],
+            "rho_au": 0.2822273163,
+            "laplacian_au": -1.563768486,
+            "G_au": 0.04375931755,
+            "V_au": -0.4784607565,
+            "H_au": -0.434701439,
+            "neg_G_over_V": 0.09146,
+            "E_HB_Espinosa_kcal": -150.119,
+            "ellipticity": 0.02382,
+            "ELF": 0.9844851333,
+            "sign_l2_rho_au": -0.2822273163
+          },
+          "H5_O7": {
+            "cp_index": 95,
+            "atoms_0based": [
+              33,
+              17
+            ],
+            "pos_A": [
+              1.977740133689,
+              0.608258695974,
+              0.860081846802
+            ],
+            "rho_au": 0.06741323678,
+            "laplacian_au": 0.1683129908,
+            "G_au": 0.05838979963,
+            "V_au": -0.07470135156,
+            "H_au": -0.01631155193,
+            "neg_G_over_V": 0.78164,
+            "E_HB_Espinosa_kcal": -23.438,
+            "ellipticity": 0.031526,
+            "ELF": 0.2315920216,
+            "sign_l2_rho_au": -0.06741323678
+          },
+          "N4_H4A": {
+            "cp_index": 84,
+            "atoms_0based": [
+              31,
+              30
+            ],
+            "pos_A": [
+              -0.611183719447,
+              -1.867478771143,
+              -1.732019835595
+            ],
+            "rho_au": 0.3035322015,
+            "laplacian_au": -1.673881422,
+            "G_au": 0.04333320068,
+            "V_au": -0.505136757,
+            "H_au": -0.4618035563,
+            "neg_G_over_V": 0.08579,
+            "E_HB_Espinosa_kcal": -158.489,
+            "ellipticity": 0.030599,
+            "ELF": 0.9880200601,
+            "sign_l2_rho_au": -0.3035322015
+          },
+          "H4A_N6": {
+            "cp_index": 82,
+            "atoms_0based": [
+              46,
+              31
+            ],
+            "pos_A": [
+              -1.056334410445,
+              -2.168124675907,
+              -2.340702542532
+            ],
+            "rho_au": 0.0449356054,
+            "laplacian_au": 0.1028736827,
+            "G_au": 0.03219285047,
+            "V_au": -0.03866728027,
+            "H_au": -0.006474429791,
+            "neg_G_over_V": 0.83256,
+            "E_HB_Espinosa_kcal": -12.132,
+            "ellipticity": 0.034206,
+            "ELF": 0.204099764,
+            "sign_l2_rho_au": -0.0449356054
+          }
+        }
+      },
+      "fragment_charges": {
+        "hirshfeld": {
+          "picrate": -0.65062,
+          "cation": 0.46108,
+          "neutral": 0.18954,
+          "total": 0.0
+        },
+        "cm5": {
+          "picrate": -0.71066,
+          "cation": 0.54994,
+          "neutral": 0.16072,
+          "total": 0.0
+        },
+        "qtaim_bader": {
+          "picrate": -0.91807,
+          "cation": 0.85273,
+          "neutral": 0.06534,
+          "total": 0.0
+        }
+      },
+      "nci_hbond_spikes": {
+        "n_grid_points": 1770720,
+        "attractive_spikes": [
+          {
+            "sign_l2_rho_au": -0.0695,
+            "min_RDG": 0.2545,
+            "n_points": 288,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0655,
+            "min_RDG": 0.1236,
+            "n_points": 356,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0615,
+            "min_RDG": 0.2338,
+            "n_points": 416,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0445,
+            "min_RDG": 0.1326,
+            "n_points": 578,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0405,
+            "min_RDG": 0.2657,
+            "n_points": 660,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0165,
+            "min_RDG": 0.0836,
+            "n_points": 2351,
+            "type": "attractive_hbond"
+          }
+        ],
+        "all_spikes": [
+          {
+            "sign_l2_rho_au": -0.0695,
+            "min_RDG": 0.2545,
+            "n_points": 288,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0655,
+            "min_RDG": 0.1236,
+            "n_points": 356,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0615,
+            "min_RDG": 0.2338,
+            "n_points": 416,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0445,
+            "min_RDG": 0.1326,
+            "n_points": 578,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0405,
+            "min_RDG": 0.2657,
+            "n_points": 660,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0165,
+            "min_RDG": 0.0836,
+            "n_points": 2351,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0095,
+            "min_RDG": 0.1053,
+            "n_points": 4513,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": -0.0075,
+            "min_RDG": 0.059,
+            "n_points": 5708,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": -0.0035,
+            "min_RDG": 0.0811,
+            "n_points": 13116,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0025,
+            "min_RDG": 0.0817,
+            "n_points": 16717,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0085,
+            "min_RDG": 0.1244,
+            "n_points": 4529,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0145,
+            "min_RDG": 0.0603,
+            "n_points": 2480,
+            "type": "steric"
+          },
+          {
+            "sign_l2_rho_au": 0.0475,
+            "min_RDG": 0.2598,
+            "n_points": 707,
+            "type": "steric"
+          },
+          {
+            "sign_l2_rho_au": 0.0495,
+            "min_RDG": 0.2946,
+            "n_points": 689,
+            "type": "steric"
+          }
+        ],
+        "local_hbond_spikes": {
+          "H5_O7": {
+            "sign_l2_rho_au": -0.06597,
+            "min_RDG": 0.1236,
+            "n_local_pts": 50
+          },
+          "H4A_N6": {
+            "sign_l2_rho_au": -0.04402,
+            "min_RDG": 0.1326,
+            "n_local_pts": 49
+          }
+        }
+      }
+    },
+    "p1_crystal_gas": {
+      "status": "done",
+      "bcps": {
+        "n_total_bcps": 59,
+        "selected": {
+          "N5_H5": {
+            "cp_index": 90,
+            "atoms_0based": [
+              32,
+              33
+            ],
+            "pos_A": [
+              0.993622109282,
+              0.526883200916,
+              0.87280184774
+            ],
+            "rho_au": 0.2949482088,
+            "laplacian_au": -1.649232583,
+            "G_au": 0.04062752935,
+            "V_au": -0.4935632045,
+            "H_au": -0.4529356752,
+            "neg_G_over_V": 0.08231,
+            "E_HB_Espinosa_kcal": -154.858,
+            "ellipticity": 0.025538,
+            "ELF": 0.9884077515,
+            "sign_l2_rho_au": -0.2949482088
+          },
+          "H5_O7": {
+            "cp_index": 92,
+            "atoms_0based": [
+              33,
+              17
+            ],
+            "pos_A": [
+              1.448268174082,
+              0.995046966704,
+              1.26752711809
+            ],
+            "rho_au": 0.0497260103,
+            "laplacian_au": 0.1480194081,
+            "G_au": 0.04292794737,
+            "V_au": -0.0488510427,
+            "H_au": -0.005923095334,
+            "neg_G_over_V": 0.87875,
+            "E_HB_Espinosa_kcal": -15.327,
+            "ellipticity": 0.017563,
+            "ELF": 0.1681762461,
+            "sign_l2_rho_au": -0.0497260103
+          },
+          "N4_H4A": {
+            "cp_index": 79,
+            "atoms_0based": [
+              31,
+              30
+            ],
+            "pos_A": [
+              -1.491826804608,
+              -1.427382552458,
+              -1.095062354205
+            ],
+            "rho_au": 0.2802243319,
+            "laplacian_au": -1.382333299,
+            "G_au": 0.04486253025,
+            "V_au": -0.4353083853,
+            "H_au": -0.3904458551,
+            "neg_G_over_V": 0.10306,
+            "E_HB_Espinosa_kcal": -136.58,
+            "ellipticity": 0.030145,
+            "ELF": 0.9833211345,
+            "sign_l2_rho_au": -0.2802243319
+          },
+          "H4A_N6": {
+            "cp_index": 77,
+            "atoms_0based": [
+              46,
+              31
+            ],
+            "pos_A": [
+              -1.862961051356,
+              -1.606757567858,
+              -1.767387575217
+            ],
+            "rho_au": 0.05489336094,
+            "laplacian_au": 0.09965898198,
+            "G_au": 0.03729205939,
+            "V_au": -0.04966937328,
+            "H_au": -0.01237731389,
+            "neg_G_over_V": 0.75081,
+            "E_HB_Espinosa_kcal": -15.584,
+            "ellipticity": 0.049683,
+            "ELF": 0.2713773659,
+            "sign_l2_rho_au": -0.05489336094
+          }
+        }
+      },
+      "fragment_charges": {
+        "hirshfeld": {
+          "picrate": -0.71584,
+          "cation": 0.49465,
+          "neutral": 0.22119,
+          "total": 0.0
+        },
+        "cm5": {
+          "picrate": -0.7591,
+          "cation": 0.57328,
+          "neutral": 0.18582,
+          "total": 0.0
+        },
+        "qtaim_bader": {
+          "picrate": -0.93104,
+          "cation": 0.84535,
+          "neutral": 0.08569,
+          "total": 0.0
+        }
+      },
+      "nci_hbond_spikes": {
+        "n_grid_points": 1771077,
+        "attractive_spikes": [
+          {
+            "sign_l2_rho_au": -0.0575,
+            "min_RDG": 0.2689,
+            "n_points": 367,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0545,
+            "min_RDG": 0.1373,
+            "n_points": 408,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0495,
+            "min_RDG": 0.1767,
+            "n_points": 465,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0455,
+            "min_RDG": 0.2761,
+            "n_points": 493,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0165,
+            "min_RDG": 0.0692,
+            "n_points": 1968,
+            "type": "attractive_hbond"
+          }
+        ],
+        "all_spikes": [
+          {
+            "sign_l2_rho_au": -0.0575,
+            "min_RDG": 0.2689,
+            "n_points": 367,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0545,
+            "min_RDG": 0.1373,
+            "n_points": 408,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0495,
+            "min_RDG": 0.1767,
+            "n_points": 465,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0455,
+            "min_RDG": 0.2761,
+            "n_points": 493,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0165,
+            "min_RDG": 0.0692,
+            "n_points": 1968,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0075,
+            "min_RDG": 0.0606,
+            "n_points": 4925,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": -0.0035,
+            "min_RDG": 0.1396,
+            "n_points": 11636,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0005,
+            "min_RDG": 0.229,
+            "n_points": 737643,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0035,
+            "min_RDG": 0.0521,
+            "n_points": 10303,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0135,
+            "min_RDG": 0.0791,
+            "n_points": 2281,
+            "type": "steric"
+          },
+          {
+            "sign_l2_rho_au": 0.0475,
+            "min_RDG": 0.2275,
+            "n_points": 594,
+            "type": "steric"
+          },
+          {
+            "sign_l2_rho_au": 0.0495,
+            "min_RDG": 0.2264,
+            "n_points": 560,
+            "type": "steric"
+          }
+        ],
+        "local_hbond_spikes": {
+          "H5_O7": {
+            "sign_l2_rho_au": -0.04937,
+            "min_RDG": 0.1767,
+            "n_local_pts": 35
+          },
+          "H4A_N6": {
+            "sign_l2_rho_au": -0.05497,
+            "min_RDG": 0.1373,
+            "n_local_pts": 51
+          }
+        }
+      }
+    },
+    "p1_crystal_pcm": {
+      "status": "done",
+      "bcps": {
+        "n_total_bcps": 59,
+        "selected": {
+          "N5_H5": {
+            "cp_index": 90,
+            "atoms_0based": [
+              32,
+              33
+            ],
+            "pos_A": [
+              0.990012169272,
+              0.523107535101,
+              0.871560661584
+            ],
+            "rho_au": 0.2973209397,
+            "laplacian_au": -1.612770029,
+            "G_au": 0.04105400612,
+            "V_au": -0.4853005194,
+            "H_au": -0.4442465132,
+            "neg_G_over_V": 0.0846,
+            "E_HB_Espinosa_kcal": -152.265,
+            "ellipticity": 0.028055,
+            "ELF": 0.9884743384,
+            "sign_l2_rho_au": -0.2973209397
+          },
+          "H5_O7": {
+            "cp_index": 92,
+            "atoms_0based": [
+              33,
+              17
+            ],
+            "pos_A": [
+              1.449719168598,
+              0.99660362131,
+              1.270211878152
+            ],
+            "rho_au": 0.04934450005,
+            "laplacian_au": 0.1540905366,
+            "G_au": 0.04387371328,
+            "V_au": -0.0492247924,
+            "H_au": -0.005351079122,
+            "neg_G_over_V": 0.89129,
+            "E_HB_Espinosa_kcal": -15.445,
+            "ellipticity": 0.018663,
+            "ELF": 0.158710323,
+            "sign_l2_rho_au": -0.04934450005
+          },
+          "N4_H4A": {
+            "cp_index": 79,
+            "atoms_0based": [
+              31,
+              30
+            ],
+            "pos_A": [
+              -1.493670243294,
+              -1.42838260092,
+              -1.097671209397
+            ],
+            "rho_au": 0.2786739718,
+            "laplacian_au": -1.403654171,
+            "G_au": 0.04427309443,
+            "V_au": -0.4394597315,
+            "H_au": -0.3951866371,
+            "neg_G_over_V": 0.10074,
+            "E_HB_Espinosa_kcal": -137.883,
+            "ellipticity": 0.028628,
+            "ELF": 0.9834510615,
+            "sign_l2_rho_au": -0.2786739718
+          },
+          "H4A_N6": {
+            "cp_index": 77,
+            "atoms_0based": [
+              46,
+              31
+            ],
+            "pos_A": [
+              -1.862651343506,
+              -1.607041025359,
+              -1.765209834807
+            ],
+            "rho_au": 0.05491902942,
+            "laplacian_au": 0.09664296721,
+            "G_au": 0.03675476759,
+            "V_au": -0.04934879337,
+            "H_au": -0.01259402578,
+            "neg_G_over_V": 0.7448,
+            "E_HB_Espinosa_kcal": -15.483,
+            "ellipticity": 0.052255,
+            "ELF": 0.2774651781,
+            "sign_l2_rho_au": -0.05491902942
+          }
+        }
+      },
+      "fragment_charges": {
+        "hirshfeld": {
+          "picrate": -0.73374,
+          "cation": 0.5051,
+          "neutral": 0.22864,
+          "total": 0.0
+        },
+        "cm5": {
+          "picrate": -0.77701,
+          "cation": 0.58374,
+          "neutral": 0.19327,
+          "total": -0.0
+        },
+        "qtaim_bader": {
+          "picrate": -0.94253,
+          "cation": 0.85339,
+          "neutral": 0.08914,
+          "total": -0.0
+        }
+      },
+      "nci_hbond_spikes": {
+        "n_grid_points": 1771077,
+        "attractive_spikes": [
+          {
+            "sign_l2_rho_au": -0.0575,
+            "min_RDG": 0.2732,
+            "n_points": 361,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0545,
+            "min_RDG": 0.1282,
+            "n_points": 422,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0525,
+            "min_RDG": 0.1946,
+            "n_points": 386,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0495,
+            "min_RDG": 0.1877,
+            "n_points": 469,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0165,
+            "min_RDG": 0.0759,
+            "n_points": 2028,
+            "type": "attractive_hbond"
+          }
+        ],
+        "all_spikes": [
+          {
+            "sign_l2_rho_au": -0.0575,
+            "min_RDG": 0.2732,
+            "n_points": 361,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0545,
+            "min_RDG": 0.1282,
+            "n_points": 422,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0525,
+            "min_RDG": 0.1946,
+            "n_points": 386,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0495,
+            "min_RDG": 0.1877,
+            "n_points": 469,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0165,
+            "min_RDG": 0.0759,
+            "n_points": 2028,
+            "type": "attractive_hbond"
+          },
+          {
+            "sign_l2_rho_au": -0.0065,
+            "min_RDG": 0.0376,
+            "n_points": 5901,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": -0.0035,
+            "min_RDG": 0.1265,
+            "n_points": 11645,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0005,
+            "min_RDG": 0.2368,
+            "n_points": 734687,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0035,
+            "min_RDG": 0.0795,
+            "n_points": 10351,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0065,
+            "min_RDG": 0.2801,
+            "n_points": 5254,
+            "type": "vdw"
+          },
+          {
+            "sign_l2_rho_au": 0.0135,
+            "min_RDG": 0.075,
+            "n_points": 2328,
+            "type": "steric"
+          },
+          {
+            "sign_l2_rho_au": 0.0475,
+            "min_RDG": 0.2255,
+            "n_points": 600,
+            "type": "steric"
+          },
+          {
+            "sign_l2_rho_au": 0.0495,
+            "min_RDG": 0.2294,
+            "n_points": 580,
+            "type": "steric"
+          }
+        ],
+        "local_hbond_spikes": {
+          "H5_O7": {
+            "sign_l2_rho_au": -0.04994,
+            "min_RDG": 0.1877,
+            "n_local_pts": 35
+          },
+          "H4A_N6": {
+            "sign_l2_rho_au": -0.05495,
+            "min_RDG": 0.1282,
+            "n_local_pts": 50
+          }
+        }
+      }
+    }
+  }
+}

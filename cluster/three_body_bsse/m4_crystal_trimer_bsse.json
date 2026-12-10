@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "job": "e1_bsse_p1_crystal",
+  "geometry": {
+    "natoms": 49,
+    "d_N5_H5_A": 1.05174,
+    "d_H5_O7_A": 1.64676,
+    "d_N5_O7_A": 2.64034,
+    "ang_N5_H5_O7_deg": 155.55,
+    "d_N4_H4A_A": 1.07439,
+    "d_H4A_N6_A": 1.69465,
+    "d_N4_N6_A": 2.76052,
+    "ang_N4_H4A_N6_deg": 170.77,
+    "dNH_A": -0.02265,
+    "BzH_Bz_angle9_deg": 6.0,
+    "proton_transferred": false
+  },
+  "gas_cp_kcal": {
+    "E_int_total_trimer_basis": -106.9392,
+    "pairs_dimer_cp": {
+      "picrate_cation": -87.9075,
+      "cation_neutral": -27.2516,
+      "picrate_neutral": 1.0731
+    },
+    "pairs_trimer_basis": {
+      "picrate_cation": -87.9034,
+      "cation_neutral": -27.2511,
+      "picrate_neutral": 1.0623
+    },
+    "delta_3body_anticooperativity": 7.153
+  },
+  "pcm_vertical_kcal": {
+    "E_int_total": -24.0412,
+    "pairs": {
+      "picrate_cation": -12.188,
+      "cation_neutral": -12.5739,
+      "picrate_neutral": -0.0368
+    },
+    "delta_3body_apparent": 0.7575
+  }
+}

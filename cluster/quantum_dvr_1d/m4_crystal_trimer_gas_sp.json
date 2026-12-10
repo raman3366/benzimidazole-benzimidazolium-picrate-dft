@@ -1,0 +1,14 @@
+{
+  "status": "ok",
+  "job": "p1_crystal_gas",
+  "code": "psi4",
+  "psi4_version": "1.11",
+  "functional": "b3lyp-d3bj",
+  "basis": "6-311++g(d,p)",
+  "eps": null,
+  "nso": 853,
+  "nmo": 853,
+  "energy_Ha": -1681.3072366311849,
+  "wall_s": 1092.45,
+  "molden": "p1_crystal_gas.molden"
+}

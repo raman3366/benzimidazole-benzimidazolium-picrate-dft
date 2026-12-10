@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "code": "psi4",
+  "psi4_version": "1.11",
+  "step": "psi4_gas_geom_gas_df",
+  "geometry": "gas",
+  "geometry_sha256": "a387ea56091ab9386eec80fb2c65b7de9938ee8088271783b61e24139d168e6a",
+  "natoms": 49,
+  "functional": "b3lyp",
+  "basis": "6-311++g(d,p)",
+  "puream": true,
+  "scf_type": "df",
+  "df_basis_scf": "aug-cc-pvtz-jkfit",
+  "grid": [
+    99,
+    590
+  ],
+  "s_tolerance": 1e-08,
+  "pcm": null,
+  "task": "grad",
+  "nso": 853,
+  "nmo": 853,
+  "energy_Ha": -1681.2089590874593,
+  "homo_eV": -6.421418152707132,
+  "lumo_eV": -2.6989899880413377,
+  "gap_eV": 3.7224281646657946,
+  "wall_s": 295.28,
+  "threads": 16,
+  "grad_rms_component_Ha_bohr": 2.9340798741034407e-05,
+  "grad_rms_atom_Ha_bohr": 5.081975415412455e-05,
+  "grad_max_component_Ha_bohr": 0.00011624557195882845,
+  "grad_max_atom_Ha_bohr": 0.00012460287792169983
+}

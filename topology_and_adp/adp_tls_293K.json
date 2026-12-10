@@ -1,0 +1,353 @@
+{
+  "schema_version": "1.0",
+  "source_cif": "molecules/btp/input/BTP.cif",
+  "ccdc": "1426073",
+  "temperature_K": 293.0,
+  "u_eq_verification_max_abs_diff_A2": 8.9e-05,
+  "bzh_bz_interplanar_angle_deg": 5.96,
+  "n7_o2_matched_image": "x,y,z + (0,0,-1)",
+  "key_atom_adps": {
+    "N5": {
+      "U_eq_A2": 0.04251,
+      "U_eig_A2": [
+        0.0256,
+        0.04633,
+        0.0556
+      ],
+      "anisotropy_U3_U1": 2.17,
+      "U_out_of_plane_A2": 0.04689,
+      "rms_out_of_plane_A": 0.2165
+    },
+    "O7": {
+      "U_eq_A2": 0.04289,
+      "U_eig_A2": [
+        0.0244,
+        0.03554,
+        0.06872
+      ],
+      "anisotropy_U3_U1": 2.82,
+      "U_out_of_plane_A2": 0.06586,
+      "rms_out_of_plane_A": 0.2566
+    },
+    "O3": {
+      "U_eq_A2": 0.0462,
+      "U_eig_A2": [
+        0.0274,
+        0.04159,
+        0.0696
+      ],
+      "anisotropy_U3_U1": 2.54,
+      "U_out_of_plane_A2": 0.06796,
+      "rms_out_of_plane_A": 0.2607
+    },
+    "N4": {
+      "U_eq_A2": 0.04009,
+      "U_eig_A2": [
+        0.02603,
+        0.04347,
+        0.05076
+      ],
+      "anisotropy_U3_U1": 1.95,
+      "U_out_of_plane_A2": 0.04234,
+      "rms_out_of_plane_A": 0.2058
+    },
+    "N6": {
+      "U_eq_A2": 0.04025,
+      "U_eig_A2": [
+        0.03202,
+        0.04179,
+        0.04695
+      ],
+      "anisotropy_U3_U1": 1.47,
+      "U_out_of_plane_A2": 0.04327,
+      "rms_out_of_plane_A": 0.208
+    },
+    "N7": {
+      "U_eq_A2": 0.04834,
+      "U_eig_A2": [
+        0.02697,
+        0.05609,
+        0.06197
+      ],
+      "anisotropy_U3_U1": 2.3,
+      "U_out_of_plane_A2": 0.05735,
+      "rms_out_of_plane_A": 0.2395
+    },
+    "O2": {
+      "U_eq_A2": 0.07931,
+      "U_eig_A2": [
+        0.03127,
+        0.06193,
+        0.14475
+      ],
+      "anisotropy_U3_U1": 4.63,
+      "U_out_of_plane_A2": 0.10067,
+      "rms_out_of_plane_A": 0.3173
+    },
+    "C2": {
+      "U_eq_A2": 0.03029,
+      "U_eig_A2": [
+        0.02556,
+        0.02888,
+        0.03642
+      ],
+      "anisotropy_U3_U1": 1.42,
+      "U_out_of_plane_A2": 0.03422,
+      "rms_out_of_plane_A": 0.185
+    },
+    "C13": {
+      "U_eq_A2": 0.04133,
+      "U_eig_A2": [
+        0.03347,
+        0.03961,
+        0.05093
+      ],
+      "anisotropy_U3_U1": 1.52,
+      "U_out_of_plane_A2": 0.03936,
+      "rms_out_of_plane_A": 0.1984
+    },
+    "C20": {
+      "U_eq_A2": 0.04729,
+      "U_eig_A2": [
+        0.02792,
+        0.04855,
+        0.06539
+      ],
+      "anisotropy_U3_U1": 2.34,
+      "U_out_of_plane_A2": 0.04847,
+      "rms_out_of_plane_A": 0.2202
+    }
+  },
+  "fragment_tls_fits": {
+    "picrate": {
+      "n_atoms": 16,
+      "rms_residual_A2": 0.00548,
+      "R_U": 0.135,
+      "T_eig_A2": [
+        0.02417,
+        0.02731,
+        0.02969
+      ],
+      "L_eig_deg2": [
+        8.17,
+        14.14,
+        28.09
+      ],
+      "L_rms_deg": [
+        2.86,
+        3.76,
+        5.3
+      ],
+      "mean_U_eq_A2": 0.04957
+    },
+    "BzH+": {
+      "n_atoms": 9,
+      "rms_residual_A2": 0.00116,
+      "R_U": 0.0316,
+      "T_eig_A2": [
+        0.02615,
+        0.03835,
+        0.05033
+      ],
+      "L_eig_deg2": [
+        11.45,
+        19.28,
+        24.12
+      ],
+      "L_rms_deg": [
+        3.38,
+        4.39,
+        4.91
+      ],
+      "mean_U_eq_A2": 0.0491
+    },
+    "Bz": {
+      "n_atoms": 9,
+      "rms_residual_A2": 0.00115,
+      "R_U": 0.0328,
+      "T_eig_A2": [
+        0.02878,
+        0.03117,
+        0.03425
+      ],
+      "L_eig_deg2": [
+        11.48,
+        28.07,
+        30.88
+      ],
+      "L_rms_deg": [
+        3.39,
+        5.3,
+        5.56
+      ],
+      "mean_U_eq_A2": 0.04675
+    }
+  },
+  "covalent_bond_checks": [
+    {
+      "fragment": "picrate",
+      "bond": "C2-O7",
+      "d_xray_A": 1.2396,
+      "z2_A_A2": 0.02791,
+      "z2_B_A2": 0.02573,
+      "hirshfeld_delta_A2": 0.00218,
+      "hirshfeld_pass_0p001": false,
+      "tls_correction_A": 0.0069,
+      "d_tls_corrected_A": 1.2466
+    },
+    {
+      "fragment": "picrate",
+      "bond": "C1-C2",
+      "d_xray_A": 1.4459,
+      "z2_A_A2": 0.03006,
+      "z2_B_A2": 0.02909,
+      "hirshfeld_delta_A2": 0.00097,
+      "hirshfeld_pass_0p001": true,
+      "tls_correction_A": 0.0057,
+      "d_tls_corrected_A": 1.4516
+    },
+    {
+      "fragment": "picrate",
+      "bond": "C2-C3",
+      "d_xray_A": 1.4404,
+      "z2_A_A2": 0.02857,
+      "z2_B_A2": 0.02768,
+      "hirshfeld_delta_A2": 0.00089,
+      "hirshfeld_pass_0p001": true,
+      "tls_correction_A": 0.0062,
+      "d_tls_corrected_A": 1.4466
+    },
+    {
+      "fragment": "BzH+",
+      "bond": "C13-N4",
+      "d_xray_A": 1.3225,
+      "z2_A_A2": 0.03524,
+      "z2_B_A2": 0.03276,
+      "hirshfeld_delta_A2": 0.00249,
+      "hirshfeld_pass_0p001": false,
+      "tls_correction_A": 0.0073,
+      "d_tls_corrected_A": 1.3298
+    },
+    {
+      "fragment": "BzH+",
+      "bond": "C13-N5",
+      "d_xray_A": 1.3163,
+      "z2_A_A2": 0.04523,
+      "z2_B_A2": 0.04387,
+      "hirshfeld_delta_A2": 0.00137,
+      "hirshfeld_pass_0p001": false,
+      "tls_correction_A": 0.0068,
+      "d_tls_corrected_A": 1.3231
+    },
+    {
+      "fragment": "BzH+",
+      "bond": "C12-N4",
+      "d_xray_A": 1.3793,
+      "z2_A_A2": 0.0501,
+      "z2_B_A2": 0.04977,
+      "hirshfeld_delta_A2": 0.00033,
+      "hirshfeld_pass_0p001": true,
+      "tls_correction_A": 0.0065,
+      "d_tls_corrected_A": 1.3858
+    },
+    {
+      "fragment": "BzH+",
+      "bond": "C7-N5",
+      "d_xray_A": 1.3789,
+      "z2_A_A2": 0.04615,
+      "z2_B_A2": 0.04605,
+      "hirshfeld_delta_A2": 0.0001,
+      "hirshfeld_pass_0p001": true,
+      "tls_correction_A": 0.0068,
+      "d_tls_corrected_A": 1.3856
+    },
+    {
+      "fragment": "Bz",
+      "bond": "C20-N6",
+      "d_xray_A": 1.3129,
+      "z2_A_A2": 0.04692,
+      "z2_B_A2": 0.04505,
+      "hirshfeld_delta_A2": 0.00187,
+      "hirshfeld_pass_0p001": false,
+      "tls_correction_A": 0.011,
+      "d_tls_corrected_A": 1.3238
+    },
+    {
+      "fragment": "Bz",
+      "bond": "C20-N7",
+      "d_xray_A": 1.3345,
+      "z2_A_A2": 0.06019,
+      "z2_B_A2": 0.05744,
+      "hirshfeld_delta_A2": 0.00275,
+      "hirshfeld_pass_0p001": false,
+      "tls_correction_A": 0.0105,
+      "d_tls_corrected_A": 1.345
+    },
+    {
+      "fragment": "Bz",
+      "bond": "C14-N6",
+      "d_xray_A": 1.3867,
+      "z2_A_A2": 0.03239,
+      "z2_B_A2": 0.03222,
+      "hirshfeld_delta_A2": 0.00017,
+      "hirshfeld_pass_0p001": true,
+      "tls_correction_A": 0.009,
+      "d_tls_corrected_A": 1.3957
+    },
+    {
+      "fragment": "Bz",
+      "bond": "C19-N7",
+      "d_xray_A": 1.3662,
+      "z2_A_A2": 0.03801,
+      "z2_B_A2": 0.03837,
+      "hirshfeld_delta_A2": 0.00036,
+      "hirshfeld_pass_0p001": true,
+      "tls_correction_A": 0.0092,
+      "d_tls_corrected_A": 1.3753
+    }
+  ],
+  "hbond_axis_checks": [
+    {
+      "contact": "N5...O7",
+      "d_xray_A": 2.632,
+      "z2_D_A2": 0.02733,
+      "z2_A_A2": 0.02837,
+      "hirshfeld_delta_A2": 0.00104,
+      "riding_delta_A": 0.0,
+      "independent_upper_bound_A": 0.0381
+    },
+    {
+      "contact": "N5...O3",
+      "d_xray_A": 2.8985,
+      "z2_D_A2": 0.03992,
+      "z2_A_A2": 0.0394,
+      "hirshfeld_delta_A2": 0.00051,
+      "riding_delta_A": 0.002,
+      "independent_upper_bound_A": 0.0322
+    },
+    {
+      "contact": "N4...N6",
+      "d_xray_A": 2.7949,
+      "z2_D_A2": 0.03451,
+      "z2_A_A2": 0.037,
+      "hirshfeld_delta_A2": 0.00249,
+      "riding_delta_A": -0.0004,
+      "independent_upper_bound_A": 0.0303
+    },
+    {
+      "contact": "N7...O2",
+      "d_xray_A": 3.0071,
+      "z2_D_A2": 0.03104,
+      "z2_A_A2": 0.04039,
+      "hirshfeld_delta_A2": 0.00936,
+      "riding_delta_A": 0.0139,
+      "independent_upper_bound_A": 0.0518
+    }
+  ],
+  "summary_notes": {
+    "mean_tls_covalent_correction_A": 0.0078,
+    "max_tls_covalent_correction_A": 0.011,
+    "covalent_hirshfeld_max_delta_A2": 0.00275,
+    "interpretation": "At 293 K, rigid-body libration shortens apparent covalent C-N/C-C/C-O bonds by ~0.005-0.011 A (accounting for much of the systematic ~0.013 A offset between 293 K X-ray and 0 K DFT). N4, N5, N6, and O7 display moderate, well-behaved ADPs (U_eq ~ 0.040-0.043 A^2) with small Hirshfeld differences along N5...O7 and N4...N6, whereas nitro oxygen O2 (U_eq = 0.079 A^2) exhibits large thermal motion along/transverse to the external N7...O2 contact."
+  }
+}

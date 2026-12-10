@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "code": "psi4",
+  "psi4_version": "1.11",
+  "job": "c7a_p1_pcm_N4_H4A_p09",
+  "functional": "b3lyp-d3bj",
+  "basis": "6-311++g(d,p)",
+  "eps": 78.3553,
+  "radii_set": "Bondi",
+  "n_mm_charges": 0,
+  "nso": 853,
+  "nmo": 853,
+  "energy_Ha": -1681.3455240027545,
+  "homo_eV": -6.834856003467122,
+  "lumo_eV": -3.307579785531529,
+  "wall_s": 1800.08
+}

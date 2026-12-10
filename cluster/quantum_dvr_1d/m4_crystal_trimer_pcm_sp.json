@@ -1,0 +1,14 @@
+{
+  "status": "ok",
+  "job": "p1_crystal_pcm",
+  "code": "psi4",
+  "psi4_version": "1.11",
+  "functional": "b3lyp-d3bj",
+  "basis": "6-311++g(d,p)",
+  "eps": 78.3553,
+  "nso": 853,
+  "nmo": 853,
+  "energy_Ha": -1681.3539733927546,
+  "wall_s": 1855.48,
+  "molden": "p1_crystal_pcm.molden"
+}

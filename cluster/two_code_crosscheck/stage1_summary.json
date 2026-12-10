@@ -1,0 +1,49 @@
+{
+  "steps_completed": [
+    "bench_psi4_b3lyp_d3bj_gas_grad",
+    "bench_psi4_frag_freq",
+    "bench_psi4_full_gas_freq",
+    "bench_pyscf_b3lyp_d3bj_gas_grad",
+    "bench_pyscf_b3lyp_d3bj_pcm_grad",
+    "psi4_gas_geom_gas_df",
+    "psi4_gas_geom_gas_direct",
+    "psi4_gas_geom_iefpcm_bondi",
+    "psi4_pcm_geom_gas_df",
+    "psi4_pcm_geom_iefpcm_bondi",
+    "psi4_pcm_geom_iefpcm_uff",
+    "pyscf_c1_gas-geometry-gas-field",
+    "pyscf_c1_gas-geometry-pcm-field",
+    "pyscf_c1_pcm-geometry-gas-field",
+    "pyscf_c1_pcm-geometry-pcm-field"
+  ],
+  "pyscf_c1_decomposition_kcal": {
+    "E_total_diff_pcm_minus_gas": -29.4354,
+    "reorg_in_gas_pcmGeom_minus_gasGeom": 3.169,
+    "reorg_in_pcm_pcmGeom_minus_gasGeom": -1.5218,
+    "solv_at_gasGeom": -27.9137,
+    "solv_at_pcmGeom": -32.6044,
+    "repro_err_gas_mHa": 0.0,
+    "repro_err_pcm_mHa": 0.0
+  },
+  "two_code_check": {
+    "gas_abs_diff_psi4_minus_pyscf_mHa": -0.2274,
+    "psi4_nso": 853,
+    "psi4_nmo_gas": 853,
+    "pyscf_nmo_gas": 847,
+    "gas_reorg_psi4_kcal": 3.1312,
+    "gas_reorg_pyscf_kcal": 3.169,
+    "gas_reorg_diff_kcal": -0.0378,
+    "psi4_df_minus_direct_kcal": -0.00859,
+    "df_error_lt_0p1_kcal": true,
+    "psi4_iefpcm_bondi_reorg_kcal": -1.4508,
+    "psi4_iefpcm_bondi_solv_at_pcmGeom_kcal": -30.2849,
+    "psi4_cavity_uff_minus_bondi_kcal": 9.7735
+  },
+  "stage2_projections_16cores": {
+    "pyscf_gas_opt_40steps_min": 228.0,
+    "pyscf_pcm_opt_40steps_min": 581.0,
+    "pyscf_pcm_fd_hessian_294grads_hr": 71.18,
+    "psi4_gas_opt_40steps_min": 194.8
+  },
+  "total_wall_min": 64.15
+}

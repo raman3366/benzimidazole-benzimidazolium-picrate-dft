@@ -1,7 +1,7 @@
 {
-  "title": "Benzimidazole benzimidazolium picrate: DFT data on the N–H···O and N–H···N hydrogen bonds of the benzimidazolium cation (cluster, continuum and periodic models)",
+  "title": "From Vacuum to Crystal: Electrostatic Screening and Competing N–H···O⁻ and N⁺–H···N Hydrogen Bonds in Benzimidazole Benzimidazolium Picrate — Computational Dataset",
   "upload_type": "dataset",
-  "description": "<p>Data and scripts for a computational study of the two hydrogen bonds that the benzimidazolium cation donates in benzimidazole benzimidazolium picrate (CCDC 1426073): N–H···O to the picrate anion and N–H···N to the neutral benzimidazole. Contents: the specification and builder of the hydrogen-bonded cluster, one settings file per calculation, geometries, optimisation histories, frequencies, wavefunctions, analysis outputs, periodic crystal calculations, and the data and scripts behind every table and figure of the associated paper. The crystal structure itself (Jagadesan et al., J. Cryst. Growth 2016) is not redistributed; obtain it from the CCDC.</p><p>Code (scripts/): MIT License. Data and documentation: CC BY 4.0 (see LICENSE and LICENSE-DATA).</p>",
+  "description": "<p>Complete computational dataset and reproducibility scripts accompanying the article <em>From Vacuum to Crystal: Electrostatic Screening and Competing N–H···O⁻ and N⁺–H···N Hydrogen Bonds in Benzimidazole Benzimidazolium Picrate</em> (CCDC 1426073). Contents: converged molecular-cluster, crystal-frame, Madelung-embedded, and periodic crystal geometries (XYZ); two-code PySCF 2.14.0 / Psi4 1.11 + PCMSolver 1.2.3 cross-checks and def2-TZVPD basis-set verification; vacuum hybrid-functional benchmarks (B3LYP, B3LYP-D3(BJ), CAM-B3LYP-D3(BJ)); continuous crystal-frame dielectric screening scan (ε = 1 to 78.36, crossover ε* = 1.65); 6,223-charge zero-continuum crystal-embedded hybrid model; Boys–Bernardi three-body energy decompositions (46 raw single-point files); 90-point one-dimensional Colbert–Miller discrete variable representation (DVR) quantum proton-motion scans; periodic plane-wave Quantum ESPRESSO 7.5 relaxations (PBE-D3(BJ) and optB88-vdW) with cutoff and k-point checks; Multiwfn QTAIM, Hirshfeld, CM5, Bader, and NCI analyses; 293 K ADP/TLS thermal-motion audit; publication tables, 600-dpi figures, and an automated standalone verification script (<code>scripts/verify_reproducibility.py</code>). The deposited X-ray CIF (Jagadesan et al., <em>J. Cryst. Growth</em> 2016, 436, 40–45; CCDC 1426073) is not redistributed; obtain it directly from the CCDC.</p><p>Code (scripts/, tables/, figures/scripts_cgd/): MIT License (see LICENSE). Data and documentation: CC BY 4.0 (see LICENSE-DATA).</p>",
   "creators": [
     {
       "name": "Lasalle, B. Sahaya Infant",
@@ -9,7 +9,7 @@
     },
     {
       "name": "Lakshmipathi, Anantha Raman",
-      "affiliation": "Department of Mechanical Engineering, Rajalakshmi Institute of Technology, Chennai 600124, India",
+      "affiliation": "Centre of Excellence in Computational Discovery, Department of Mechanical Engineering, Rajalakshmi Institute of Technology, Chennai, Tamil Nadu, India - 600124",
       "orcid": "0000-0003-3465-286X"
     },
     {
@@ -22,7 +22,7 @@
     },
     {
       "name": "Varaddharajan, Venkatramanan",
-      "affiliation": "Department of Biotechnology, PSG College of Technology, Coimbatore, Tamil Nadu, India"
+      "affiliation": "Department of Biotechnology, PSG College of Technology, Peelamedu, Coimbatore, Tamil Nadu, India"
     },
     {
       "name": "Selvarani, S.",
@@ -33,12 +33,13 @@
   "access_right": "open",
   "keywords": [
     "benzimidazole benzimidazolium picrate",
-    "hydrogen bonding",
     "proton-transfer salt",
-    "homoconjugated cation",
-    "density functional theory",
+    "homoconjugated benzimidazolium",
+    "hydrogen-bond competition",
     "dielectric screening",
     "periodic DFT",
+    "discrete variable representation",
+    "Madelung embedding",
     "QTAIM",
     "CCDC 1426073"
   ],
@@ -57,5 +58,5 @@
     }
   ],
   "language": "eng",
-  "notes": "Contact for the DFT data: Anantha Raman Lakshmipathi (raman3366@gmail.com). Version number, paper reference and DOI are set at release."
+  "notes": "Co-corresponding contacts: B. Sahaya Infant Lasalle (sahayainfant@gmail.com) and Anantha Raman Lakshmipathi (raman3366@gmail.com)."
 }

@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "code": "pyscf",
+  "pyscf": "2.14.0",
+  "geometry": "pcm",
+  "field": "gas",
+  "geometry_sha256": "b78dd7cc79dbbc4f287ed6a689354de4909f28aad4a7116768acce355b5a6327",
+  "basis": "6-311++g(d,p)",
+  "xc": "b3lyp",
+  "grid_level": 4,
+  "nao": 853,
+  "nmo": 846,
+  "scf_converged": true,
+  "energy_Ha": -1681.2036816242921,
+  "homo_eV": -6.208859412417544,
+  "lumo_eV": -2.5856631018580645,
+  "gap_eV": 3.6231963105594795,
+  "wall_s": 382.35,
+  "threads": 16
+}

@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "code": "pyscf",
+  "pyscf": "2.14.0",
+  "step": "bench_pyscf_b3lyp_d3bj_pcm_grad",
+  "field": "pcm",
+  "xc": "b3lyp",
+  "disp": "d3bj",
+  "basis": "6-311++g(d,p)",
+  "grid_level": 4,
+  "nao": 853,
+  "nmo": 846,
+  "energy_Ha": -1681.3612310485357,
+  "dispersion_Ha": -0.10559099977503858,
+  "scf_wall_s": 695.42,
+  "grad_wall_s": 176.15,
+  "total_wall_s": 871.57,
+  "threads": 16,
+  "grad_rms_component_Ha_bohr": 0.0005827930970223271,
+  "grad_rms_atom_Ha_bohr": 0.0010094272543430887,
+  "grad_max_component_Ha_bohr": 0.0032993712639719265,
+  "grad_max_atom_Ha_bohr": 0.003645866306214172
+}

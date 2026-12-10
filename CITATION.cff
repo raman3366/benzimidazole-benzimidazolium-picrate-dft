@@ -1,14 +1,15 @@
 cff-version: 1.2.0
-message: "If you use this data or code, please cite it as below."
+message: "If you use this dataset or code, please cite it as below."
 type: dataset
-title: "Benzimidazole benzimidazolium picrate: DFT data on the N–H···O and N–H···N hydrogen bonds of the benzimidazolium cation (cluster, continuum and periodic models)"
+title: "From Vacuum to Crystal: Electrostatic Screening and Competing N–H···O⁻ and N⁺–H···N Hydrogen Bonds in Benzimidazole Benzimidazolium Picrate — Computational Dataset"
 authors:
   - family-names: "Lasalle"
     given-names: "B. Sahaya Infant"
     affiliation: "Department of Physics, SSN Research Centre, Sri Sivasubramaniya Nadar College of Engineering, Kalavakkam 603110, Tamil Nadu, India"
+    email: "sahayainfant@gmail.com"
   - family-names: "Lakshmipathi"
     given-names: "Anantha Raman"
-    affiliation: "Department of Mechanical Engineering, Rajalakshmi Institute of Technology, Chennai 600124, India"
+    affiliation: "Centre of Excellence in Computational Discovery, Department of Mechanical Engineering, Rajalakshmi Institute of Technology, Chennai, Tamil Nadu, India - 600124"
     orcid: "https://orcid.org/0000-0003-3465-286X"
     email: "raman3366@gmail.com"
   - family-names: "Pandian"
@@ -19,20 +20,24 @@ authors:
     affiliation: "PG and Research Department of Physics, Thiagarajar College (Autonomous), Madurai 625009, Tamil Nadu, India"
   - family-names: "Varaddharajan"
     given-names: "Venkatramanan"
-    affiliation: "Department of Biotechnology, PSG College of Technology, Coimbatore, Tamil Nadu, India"
+    affiliation: "Department of Biotechnology, PSG College of Technology, Peelamedu, Coimbatore, Tamil Nadu, India"
   - family-names: "Selvarani"
     given-names: "S."
     affiliation: "PG and Research Department of Zoology, Thiagarajar College (Autonomous), Madurai 625009, Tamil Nadu, India"
 repository-code: "https://github.com/raman3366/benzimidazole-benzimidazolium-picrate-dft"
-# CC BY 4.0 for the dataset as a whole (data and documentation); the code in scripts/ is MIT (LICENSE).
+# CC BY 4.0 for the dataset as a whole (data and documentation); code is MIT (LICENSE).
 license: CC-BY-4.0
 keywords:
   - benzimidazole benzimidazolium picrate
-  - hydrogen bonding
   - proton-transfer salt
-  - density functional theory
+  - homoconjugated benzimidazolium
+  - hydrogen-bond competition
   - dielectric screening
   - periodic DFT
+  - discrete variable representation
+  - Madelung embedding
+  - QTAIM
+  - CCDC 1426073
 references:
   - type: article
     title: "Crystal structure, thermal and optical properties of Benzimidazole benzimidazolium picrate crystal"

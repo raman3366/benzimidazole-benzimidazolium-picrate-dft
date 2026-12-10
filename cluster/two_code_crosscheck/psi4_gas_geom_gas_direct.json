@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "code": "psi4",
+  "psi4_version": "1.11",
+  "step": "psi4_gas_geom_gas_direct",
+  "geometry": "gas",
+  "geometry_sha256": "a387ea56091ab9386eec80fb2c65b7de9938ee8088271783b61e24139d168e6a",
+  "natoms": 49,
+  "functional": "b3lyp",
+  "basis": "6-311++g(d,p)",
+  "puream": true,
+  "scf_type": "direct",
+  "df_basis_scf": null,
+  "grid": [
+    99,
+    590
+  ],
+  "s_tolerance": 1e-08,
+  "pcm": null,
+  "task": "sp",
+  "nso": 853,
+  "nmo": 853,
+  "energy_Ha": -1681.2089453955755,
+  "homo_eV": -6.421455553070789,
+  "lumo_eV": -2.698980997501514,
+  "gap_eV": 3.7224745555692746,
+  "wall_s": 543.27,
+  "threads": 16
+}

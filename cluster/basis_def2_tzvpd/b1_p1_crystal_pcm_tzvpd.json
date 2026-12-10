@@ -1,0 +1,19 @@
+{
+  "status": "ok",
+  "code": "pyscf",
+  "pyscf": "2.14.0",
+  "job": "b1_p1_crystal_pcm_tzvpd",
+  "xc": "b3lyp",
+  "disp": "d3bj",
+  "basis": "def2-tzvpd",
+  "eps": 78.3553,
+  "nao": 1414,
+  "nmo": 1406,
+  "energy_Ha": -1681.557272275887,
+  "dispersion_Ha": -0.10643493428277191,
+  "homo_eV": -6.637645957496046,
+  "lumo_eV": -3.208207401858406,
+  "gap_eV": 3.42943855563764,
+  "wall_s": 14254.08,
+  "xyz_source": "p1_crystal_trimer.xyz"
+}
