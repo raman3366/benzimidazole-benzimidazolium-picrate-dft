@@ -12,6 +12,8 @@ calculation files (requires only Python 3.10+, numpy, and scipy):
       (+0.02512, +0.00285, -0.03193 A; +44% / +56% ZPE amplification; 945 cm^-1 reversal;
       9.00 kcal/mol PT barrier on crystal PCM N4-H4A)
   (f) SHA256SUMS.txt cryptographic integrity check across every archived file (when present)
+  (g) N-D isotope rerun of the same 90 raw SPs (deuteron mass m_D and reduced mass mu_ND):
+      dND0 = +0.02276 A (M1 gas) and -0.02807 A (crystal-frame PCM); 639 cm^-1 reversal
 
 Usage:
     python3 scripts/verify_reproducibility.py [--skip-sha256]
@@ -221,6 +223,47 @@ def check_dvr_90_sps() -> None:
     )
 
 
+def check_nd_isotope() -> None:
+    """Re-solve the same 90 raw SP curves with the deuteron mass and compare with nd_isotope_dvr.json."""
+    sys.path.insert(0, str(ROOT / "cluster/quantum_dvr_1d"))
+    from dvr1d import MASS_N_AMU, solve_dvr_1d  # type: ignore
+
+    mass_d = 2.01410177812  # 2H atomic mass, Da
+    masses = {"D_rigid": mass_d, "D_reduced": mass_d * MASS_N_AMU / (mass_d + MASS_N_AMU)}
+    r_grid = np.round(np.linspace(0.80, 1.50, 15), 4)
+    curves = {
+        "M1_gas": (ROOT / "cluster/quantum_dvr_1d/m1_b3lyp_d3bj_gas_pts", "c7a_c3gas_{bond}_p{k:02d}.json"),
+        "M2_gas": (ROOT / "cluster/quantum_dvr_1d/m4_crystal_trimer_pts", "c7a_p1_gas_{bond}_p{k:02d}.json"),
+        "M2_pcm": (ROOT / "cluster/quantum_dvr_1d/m4_crystal_trimer_pts", "c7a_p1_pcm_{bond}_p{k:02d}.json"),
+    }
+    ref = json.loads((ROOT / "cluster/quantum_dvr_1d/nd_isotope_dvr.json").read_text())
+    got = {}
+    for model, (pts_dir, tmpl) in curves.items():
+        for mkey, mass in masses.items():
+            sol = {}
+            for bond in ("N5_H5", "N4_H4A"):
+                es = [float(json.loads((pts_dir / tmpl.format(bond=bond, k=k)).read_text())["energy_Ha"])
+                      for k in range(15)]
+                sol[bond] = solve_dvr_1d(r_grid, es, mass_amu=mass, n_grid=301)
+            dx0 = sol["N5_H5"]["r_mean_v0_A"] - sol["N4_H4A"]["r_mean_v0_A"]
+            split = sol["N5_H5"]["nu_0_1_cm1"] - sol["N4_H4A"]["nu_0_1_cm1"]
+            stored = ref["models"][model]["summary"][mkey]
+            _assert_close(f"{model} {mkey} dND0 vs archived JSON", dx0, stored["dX0_A"], 1e-6)
+            _assert_close(f"{model} {mkey} N-D splitting vs archived JSON", split, stored["split_cm1"], 1e-2)
+            got[(model, mkey)] = (dx0, split)
+    _assert_close("M1 gas dND0 (m_D)", got[("M1_gas", "D_rigid")][0], 0.02276, 5e-5)
+    _assert_close("Crystal-frame PCM dND0 (m_D)", got[("M2_pcm", "D_rigid")][0], -0.02807, 5e-5)
+    rev = got[("M2_pcm", "D_rigid")][1] - got[("M1_gas", "D_rigid")][1]
+    rev_mu = got[("M2_pcm", "D_reduced")][1] - got[("M1_gas", "D_reduced")][1]
+    _assert_close("N-D anharmonic reversal (m_D, cm^-1)", rev, 639.4, 0.5)
+    _assert_close("N-D anharmonic reversal (mu_ND, cm^-1)", rev_mu, 697.9, 0.5)
+    print(
+        f"  [PASS] N-D isotope rerun (90 raw SPs): M1 gas dND0={got[('M1_gas', 'D_rigid')][0]:+.5f}, "
+        f"crystal-frame PCM dND0={got[('M2_pcm', 'D_rigid')][0]:+.5f} A; reversal={rev:.1f} cm^-1 "
+        f"({rev_mu:.1f} with mu_ND)"
+    )
+
+
 def check_sha256(skip: bool) -> None:
     manifest = ROOT / "SHA256SUMS.txt"
     if skip or not manifest.exists():
@@ -249,12 +292,13 @@ def main() -> int:
     args = ap.parse_args()
 
     t0 = time.perf_counter()
-    print("=== BTP CGD Archive Independent Reproducibility Verification ===")
+    print("=== Benzimidazole benzimidazolium picrate (BZP) archive: independent reproducibility verification ===")
     check_periodic()
     check_dielectric_crossover()
     check_madelung_embedding()
     check_bsse()
     check_dvr_90_sps()
+    check_nd_isotope()
     check_sha256(args.skip_sha256)
     print(f"=== ALL CHECKS PASSED in {time.perf_counter() - t0:.2f} s ===")
     return 0

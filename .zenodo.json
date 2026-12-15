@@ -1,7 +1,7 @@
 {
   "title": "From Vacuum to Crystal: Electrostatic Screening and Competing N–H···O⁻ and N⁺–H···N Hydrogen Bonds in Benzimidazole Benzimidazolium Picrate — Computational Dataset",
   "upload_type": "dataset",
-  "description": "<p>Complete computational dataset and reproducibility scripts accompanying the article <em>From Vacuum to Crystal: Electrostatic Screening and Competing N–H···O⁻ and N⁺–H···N Hydrogen Bonds in Benzimidazole Benzimidazolium Picrate</em> (CCDC 1426073). Contents: converged molecular-cluster, crystal-frame, Madelung-embedded, and periodic crystal geometries (XYZ); two-code PySCF 2.14.0 / Psi4 1.11 + PCMSolver 1.2.3 cross-checks and def2-TZVPD basis-set verification; vacuum hybrid-functional benchmarks (B3LYP, B3LYP-D3(BJ), CAM-B3LYP-D3(BJ)); continuous crystal-frame dielectric screening scan (ε = 1 to 78.36, crossover ε* = 1.65); 6,223-charge zero-continuum crystal-embedded hybrid model; Boys–Bernardi three-body energy decompositions (46 raw single-point files); 90-point one-dimensional Colbert–Miller discrete variable representation (DVR) quantum proton-motion scans; periodic plane-wave Quantum ESPRESSO 7.5 relaxations (PBE-D3(BJ) and optB88-vdW) with cutoff and k-point checks; Multiwfn QTAIM, Hirshfeld, CM5, Bader, and NCI analyses; 293 K ADP/TLS thermal-motion audit; publication tables, 600-dpi figures, and an automated standalone verification script (<code>scripts/verify_reproducibility.py</code>). The deposited X-ray CIF (Jagadesan et al., <em>J. Cryst. Growth</em> 2016, 436, 40–45; CCDC 1426073) is not redistributed; obtain it directly from the CCDC.</p><p>Code (scripts/, tables/, figures/scripts_cgd/): MIT License (see LICENSE). Data and documentation: CC BY 4.0 (see LICENSE-DATA).</p>",
+  "description": "<p>Complete computational dataset and reproducibility scripts accompanying the article <em>From Vacuum to Crystal: Electrostatic Screening and Competing N–H···O⁻ and N⁺–H···N Hydrogen Bonds in Benzimidazole Benzimidazolium Picrate</em> (BZP; CCDC 1426073). Contents: converged molecular-cluster, crystal-frame, Madelung-embedded, and periodic crystal geometries (XYZ); two-code PySCF 2.14.0 / Psi4 1.11 + PCMSolver 1.2.3 cross-checks and def2-TZVPD basis-set verification; vacuum hybrid-functional benchmarks (B3LYP, B3LYP-D3(BJ), CAM-B3LYP-D3(BJ)); continuous crystal-frame dielectric screening scan (ε = 1 to 78.36, crossover ε* = 1.65); 6,223-charge zero-continuum crystal-embedded hybrid model; Boys–Bernardi three-body energy decompositions (46 raw single-point files); one-dimensional Colbert–Miller discrete variable representation (DVR) proton states from 90 single-point proton scans, with an N–D isotope rerun of the same curves (v1.1.0); periodic plane-wave Quantum ESPRESSO 7.5 relaxations (PBE-D3(BJ) and optB88-vdW) with cutoff and k-point checks; Multiwfn QTAIM, Hirshfeld, CM5, Bader, and NCI analyses; 293 K ADP/TLS thermal-motion audit; publication tables (including the revised article's tables in <code>tables/chemphys/</code>), 600-dpi figures and graphical abstract, and an automated standalone verification script (<code>scripts/verify_reproducibility.py</code>). The deposited X-ray CIF (Jagadesan et al., <em>J. Cryst. Growth</em> 2016, 436, 40–45; CCDC 1426073) is not redistributed; obtain it directly from the CCDC.</p><p>Version 1.1.0 adds the N–D isotope rerun of the one-dimensional DVR curves, the revised article's tables and graphical abstract, and the abbreviation BZP used in the article (file names keep the earlier working label BTP). No v1.0.0 data file was changed.</p><p>Code (scripts/, tables/, figures/scripts_cgd/, figures/scripts_chemphys/): MIT License (see LICENSE). Data and documentation: CC BY 4.0 (see LICENSE-DATA).</p>",
   "creators": [
     {
       "name": "Lasalle, B. Sahaya Infant",
@@ -39,6 +39,8 @@
     "dielectric screening",
     "periodic DFT",
     "discrete variable representation",
+    "nuclear quantum effects",
+    "isotope effect",
     "Madelung embedding",
     "QTAIM",
     "CCDC 1426073"
@@ -58,5 +60,5 @@
     }
   ],
   "language": "eng",
-  "notes": "Co-corresponding contacts: B. Sahaya Infant Lasalle (sahayainfant@gmail.com) and Anantha Raman Lakshmipathi (raman3366@gmail.com)."
+  "notes": "Corresponding author: B. Sahaya Infant Lasalle (sahayainfant@gmail.com)."
 }
