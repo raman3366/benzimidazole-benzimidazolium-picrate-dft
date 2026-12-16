@@ -26,15 +26,16 @@ def mock_data():
     return {
         "bsse_series": [
             (r"M1 Gas CP ($\varepsilon=1$)", st.OI["vermilion"], -91.67, -27.45, +7.05),
-            (r"M2 Crystal Gas CP ($\varepsilon=1$)", st.OI["orange"], -87.91, -27.25, +7.15),
+            (r"M2-P Gas CP ($\varepsilon=1$)", st.OI["orange"], -87.91, -27.25, +7.15),
             (r"M1 IEF-PCM ($\varepsilon=78.4$)", st.OI["sky"], -12.80, -11.30, +0.59),
-            (r"M2 Crystal IEF-PCM ($\varepsilon=78.4$)", st.OI["blue"], -12.19, -12.57, +0.76),
+            (r"M2-P IEF-PCM ($\varepsilon=78.4$)", st.OI["blue"], -12.19, -12.57, +0.76),
         ],
         "bcp_series": [
             ("M1 CAM-B3LYP-D3 (gas)", st.OI["purple"], -0.01631, -0.00647),
             ("M1 B3LYP-D3 (gas)", st.OI["vermilion"], -0.01458, -0.00673),
             ("M3 Crystal (no PCM)", st.OI["green"], -0.00419, -0.01031),
-            ("M2 Crystal (IEF-PCM)", st.OI["blue"], -0.00535, -0.01259),
+            ("M2-P (vacuum)", st.OI["orange"], -0.00592, -0.01238),
+            ("M2-P (IEF-PCM)", st.OI["blue"], -0.00535, -0.01259),
         ],
     }
 
@@ -55,7 +56,7 @@ def extract_data(master: dict, e1_c3_path: Path):
         ))
     gp1 = e1_p1["gas_cp_kcal"]
     bsse_series.append((
-        r"M2 Crystal Gas CP ($\varepsilon=1$)", st.OI["orange"],
+        r"M2-P Gas CP ($\varepsilon=1$)", st.OI["orange"],
         gp1["pairs_dimer_cp"]["picrate_cation"], gp1["pairs_dimer_cp"]["cation_neutral"],
         gp1["delta_3body_anticooperativity"],
     ))
@@ -68,7 +69,7 @@ def extract_data(master: dict, e1_c3_path: Path):
         ))
     pp1 = e1_p1["pcm_vertical_kcal"]
     bsse_series.append((
-        r"M2 Crystal IEF-PCM ($\varepsilon=78.4$)", st.OI["blue"],
+        r"M2-P IEF-PCM ($\varepsilon=78.4$)", st.OI["blue"],
         pp1["pairs"]["picrate_cation"], pp1["pairs"]["cation_neutral"],
         pp1["delta_3body_apparent"],
     ))
@@ -79,7 +80,8 @@ def extract_data(master: dict, e1_c3_path: Path):
         ("c4_gas", "M1 CAM-B3LYP-D3 (gas)", st.OI["purple"]),
         ("c3_gas", "M1 B3LYP-D3 (gas)", st.OI["vermilion"]),
         ("c10_emb_hopt_lowdin", "M3 Crystal (no PCM)", st.OI["green"]),
-        ("p1_crystal_pcm", "M2 Crystal (IEF-PCM)", st.OI["blue"]),
+        ("p1_crystal_gas", "M2-P (vacuum)", st.OI["orange"]),
+        ("p1_crystal_pcm", "M2-P (IEF-PCM)", st.OI["blue"]),
     ]
     for key, label, color in specs:
         rec = x3.get(key) or {}
@@ -90,6 +92,19 @@ def extract_data(master: dict, e1_c3_path: Path):
         h4 = (sel.get("H4A_N6") or {}).get("H_au")
         if h5 is not None and h4 is not None:
             bcp_series.append((label, color, float(h5), float(h4)))
+
+    # (4/4) A-CP: the IEF-PCM pair bars show the counterpoise-corrected pair energies (own-cavity scheme);
+    # the IEF-PCM three-body bars stay apparent (not counterpoise-corrected) values.
+    acp_dir = REPO / "data" / "revision" / "acp"
+    for i, (lbl, col, e_pc, e_cn, d3) in enumerate(bsse_series):
+        model = "m1" if lbl.startswith("M1 IEF-PCM") else ("m2p" if lbl.startswith("M2-P IEF-PCM") else None)
+        if model is None:
+            continue
+        pairs = json.loads((acp_dir / model / "acp2_pcm_counterpoise.json").read_text())["pairs"]
+        assert abs(pairs["picrate_cation"]["pcm_raw_kcal"] - e_pc) < 1e-2, (model, e_pc)
+        assert abs(pairs["cation_neutral"]["pcm_raw_kcal"] - e_cn) < 1e-2, (model, e_cn)
+        bsse_series[i] = (lbl.replace("IEF-PCM", "IEF-PCM, pairs CP"), col, pairs["picrate_cation"]["pcm_cp_kcal"],
+                          pairs["cation_neutral"]["pcm_cp_kcal"], d3)
 
     return {"bsse_series": bsse_series, "bcp_series": bcp_series}
 
@@ -133,7 +148,7 @@ def plot(data: dict, out_stem: Path, is_mock: bool = False):
     xb = np.arange(len(b_cats))
     series = data["bcp_series"]
     n_s = max(len(series), 1)
-    bw2 = 0.19
+    bw2 = 0.19 if n_s <= 4 else 0.16
     offs2 = (np.arange(n_s) - 0.5 * (n_s - 1)) * bw2
 
     ax2.axhline(0.0, color=st.OI["grey"], lw=0.75)
@@ -142,7 +157,7 @@ def plot(data: dict, out_stem: Path, is_mock: bool = False):
         ax2.bar(xb + off, vals, width=bw2, color=col, edgecolor="#222222", lw=0.45, label=lbl)
         for j, v in enumerate(vals):
             ax2.text(j + off, v - 0.45, _u_minus(f"{v:.1f}"),
-                     ha="center", va="top", fontsize=5.6, color=col, fontweight="bold")
+                     ha="center", va="top", fontsize=5.6 if n_s <= 4 else 4.9, color=col, fontweight="bold")
     ax2.set_xticks(xb)
     ax2.set_xticklabels(b_cats, fontsize=7.2)
     ax2.set_ylabel(r"BCP energy density $H(\mathbf{r}_c)$ ($10^{-3}$ a.u.)")

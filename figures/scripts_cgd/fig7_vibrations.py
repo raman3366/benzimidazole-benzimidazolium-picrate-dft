@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 7 (CGD): Full 945 cm^-1 anharmonic N-H stretching reversal (M1 gas -> M2 crystal PCM) vs FTIR.
+"""Figure 7 (CGD; Chemical Physics labels 15 Dec 2026): N-H stretching splitting, M1 gas -> M2 crystal PCM, vs FTIR.
 
 Reads data/revision/stage2/c7a_dvr_c3_gas.json and data/revision/p1_local/c7a_dvr_p1_crystal.json
 (90 B3LYP-D3(BJ)/6-311++G(d,p) SPs) and compares with Jagadesan et al. (2019) reported FTIR bands
@@ -30,12 +30,12 @@ def mock_data():
             (r"M1 Harmonic ($m_\mathrm{H}$, $\varepsilon=1$)", 2585.4, 2860.1),
             (r"M1 1D DVR ($m_\mathrm{H}$, $\varepsilon=1$)", 2151.7, 2528.3),
             (r"M1 1D DVR ($\mu_{\mathrm{NH}}$, $\varepsilon=1$)", 2223.0, 2608.7),
-            (r"M2 Crystal 1D DVR ($m_\mathrm{H}$, $\varepsilon=1$)", 2381.0, 2367.6),
-            (r"M2 Crystal Harmonic ($m_\mathrm{H}$, $\varepsilon=78.4$)", 2964.5, 2592.3),
-            (r"M2 Crystal 1D DVR ($m_\mathrm{H}$, $\varepsilon=78.4$)", 2654.3, 2085.8),
-            (r"M2 Crystal 1D DVR ($\mu_{\mathrm{NH}}$, $\varepsilon=78.4$)", 2738.8, 2154.0),
+            (r"M2-P 1D DVR ($m_\mathrm{H}$, $\varepsilon=1$)", 2381.0, 2367.6),
+            (r"M2-P Harmonic ($m_\mathrm{H}$, $\varepsilon=78.4$)", 2964.5, 2592.3),
+            (r"M2-P 1D DVR ($m_\mathrm{H}$, $\varepsilon=78.4$)", 2654.3, 2085.8),
+            (r"M2-P 1D DVR ($\mu_{\mathrm{NH}}$, $\varepsilon=78.4$)", 2738.8, 2154.0),
         ],
-        "exp_ftir": [3126.0, 3312.0],
+        "exp_ftir": [3126.0, 3226.0, 3312.0],
     }
 
 
@@ -57,16 +57,16 @@ def extract_data(c3_path: Path, p1_path: Path):
              c5["dvr_proton_rigid"]["nu_0_1_cm1"], c4["dvr_proton_rigid"]["nu_0_1_cm1"]),
             (r"M1 1D DVR ($\mu_{\mathrm{NH}}$, $\varepsilon=1$)",
              c5["dvr_nh_reduced"]["nu_0_1_cm1"], c4["dvr_nh_reduced"]["nu_0_1_cm1"]),
-            (r"M2 Crystal 1D DVR ($m_\mathrm{H}$, $\varepsilon=1$)",
+            (r"M2-P 1D DVR ($m_\mathrm{H}$, $\varepsilon=1$)",
              g5["dvr_proton_rigid"]["nu_0_1_cm1"], g4["dvr_proton_rigid"]["nu_0_1_cm1"]),
-            (r"M2 Crystal Harmonic ($m_\mathrm{H}$, $\varepsilon=78.4$)",
+            (r"M2-P Harmonic ($m_\mathrm{H}$, $\varepsilon=78.4$)",
              p5["dvr_proton_rigid"]["omega_harm_cm1"], p4["dvr_proton_rigid"]["omega_harm_cm1"]),
-            (r"M2 Crystal 1D DVR ($m_\mathrm{H}$, $\varepsilon=78.4$)",
+            (r"M2-P 1D DVR ($m_\mathrm{H}$, $\varepsilon=78.4$)",
              p5["dvr_proton_rigid"]["nu_0_1_cm1"], p4["dvr_proton_rigid"]["nu_0_1_cm1"]),
-            (r"M2 Crystal 1D DVR ($\mu_{\mathrm{NH}}$, $\varepsilon=78.4$)",
+            (r"M2-P 1D DVR ($\mu_{\mathrm{NH}}$, $\varepsilon=78.4$)",
              p5["dvr_nh_reduced"]["nu_0_1_cm1"], p4["dvr_nh_reduced"]["nu_0_1_cm1"]),
         ],
-        "exp_ftir": [3126.0, 3312.0],
+        "exp_ftir": [3126.0, 3226.0, 3312.0],
     }
 
 
@@ -87,7 +87,9 @@ def plot(data: dict, out_stem: Path, is_mock: bool = False):
 
     for vexp in data["exp_ftir"]:
         ax.axvline(vexp, color=st.OI["green"], ls="--", lw=0.95, alpha=0.75, zorder=1)
-    ax.text(3126, -0.78, "FTIR\n3126", fontsize=5.9, color=st.OI["green"],
+    ax.text(3126, -0.78, "FTIR\n3126*", fontsize=5.9, color=st.OI["green"],
+            ha="center", va="bottom", clip_on=False)
+    ax.text(3226, -0.78, "FTIR\n3226*", fontsize=5.9, color=st.OI["green"],
             ha="center", va="bottom", clip_on=False)
     ax.text(3312, -0.78, "FTIR\n3312*", fontsize=5.9, color=st.OI["green"],
             ha="center", va="bottom", clip_on=False)
@@ -110,15 +112,15 @@ def plot(data: dict, out_stem: Path, is_mock: bool = False):
         ax.text(v4 + dx4, i, f"{v4:.0f}", ha="right" if dx4 < 0 else "left",
                 va="center", fontsize=5.9, color=st.OI["blue"])
 
-    # Full reversal callout (opaque white over vertical FTIR dashed lines)
+    # Full reversal callout (upper left, clear of data and FTIR lines)
     d_m1 = rows[1][1] - rows[1][2]   # -376.6 cm^-1
     d_m2 = rows[5][1] - rows[5][2]   # +568.5 cm^-1
     ax.text(
-        0.985, 0.25,
-        "Full 1D-DVR reversal\n"
+        0.015, 0.985,
+        "1D-DVR splitting, M1 → M2-P\n"
         + rf"($m_\mathrm{{H}}$): {_u_minus(f'{d_m1:+.0f}')} " + r"$\to$" + f" +{d_m2:.0f} cm" + r"$^{-1}$" + "\n"
-        + rf"Total swing: {d_m2 - d_m1:.0f} cm" + r"$^{-1}$",
-        transform=ax.transAxes, ha="right", va="bottom", fontsize=5.7,
+        + rf"change {d_m2 - d_m1:.0f} cm" + r"$^{-1}$" + " (window-limited)",
+        transform=ax.transAxes, ha="left", va="top", fontsize=5.7,
         bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor=st.OI["grey"], lw=0.55, alpha=1.0),
         zorder=6,
     )
@@ -132,7 +134,7 @@ def plot(data: dict, out_stem: Path, is_mock: bool = False):
                     frameon=True, facecolor="white", edgecolor=st.OI["grey"], framealpha=1.0)
     leg.get_frame().set_linewidth(0.55)
     leg.set_zorder(6)
-    ax.text(0.015, 0.016, "*Jagadesan (2019) FTIR (unit-cell mismatch caveat)", transform=ax.transAxes,
+    ax.text(0.015, 0.016, "*FTIR bands of Jagadesan (2019) (unit-cell mismatch caveat)", transform=ax.transAxes,
             fontsize=5.5, color=st.OI["grey"], ha="left", va="bottom", zorder=6)
     if is_mock:
         fig.text(0.99, 0.98, "MOCK LAYOUT TEST", fontsize=6.3, color=st.OI["vermilion"],

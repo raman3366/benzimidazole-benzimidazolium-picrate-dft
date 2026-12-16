@@ -1,0 +1,137 @@
+{
+  "note": "gap = E(BzH+...Bz) - E(Pic-...BzH+), before counterpoise correction; negative = BzH+...Bz more strongly bound",
+  "gates": {
+    "R1": {
+      "new": -380.4581924811979,
+      "acp": -380.45819248119807,
+      "diff_Ha": 1.7053025658242404e-13
+    },
+    "R2": {
+      "bondi_x1.1_picrate": {
+        "max_abs_bohr": 5.329070518200751e-15,
+        "spheres": 18
+      },
+      "bondi_x1.1_cation": {
+        "max_abs_bohr": 4.773959005888173e-15,
+        "spheres": 16
+      },
+      "bondi_x1.1_neutral": {
+        "max_abs_bohr": 5.329070518200751e-15,
+        "spheres": 15
+      },
+      "bondi_x1.1_picrate_cation": {
+        "max_abs_bohr": 5.329070518200751e-15,
+        "spheres": 34
+      },
+      "bondi_x1.1_cation_neutral": {
+        "max_abs_bohr": 5.329070518200751e-15,
+        "spheres": 31
+      },
+      "bondi_x1.3_picrate": {
+        "max_abs_bohr": 5.329070518200751e-15,
+        "spheres": 18
+      },
+      "bondi_x1.3_cation": {
+        "max_abs_bohr": 4.773959005888173e-15,
+        "spheres": 16
+      },
+      "bondi_x1.3_neutral": {
+        "max_abs_bohr": 5.329070518200751e-15,
+        "spheres": 15
+      },
+      "bondi_x1.3_picrate_cation": {
+        "max_abs_bohr": 5.329070518200751e-15,
+        "spheres": 34
+      },
+      "bondi_x1.3_cation_neutral": {
+        "max_abs_bohr": 5.329070518200751e-15,
+        "spheres": 31
+      },
+      "uff_x1.2_picrate": {
+        "radii_bohr": [
+          3.27225,
+          3.968425,
+          4.149839,
+          4.366401
+        ]
+      },
+      "uff_x1.2_cation": {
+        "radii_bohr": [
+          3.27225,
+          4.149839,
+          4.366401
+        ]
+      },
+      "uff_x1.2_neutral": {
+        "radii_bohr": [
+          3.27225,
+          4.149839,
+          4.366401
+        ]
+      },
+      "uff_x1.2_picrate_cation": {
+        "radii_bohr": [
+          3.27225,
+          3.968425,
+          4.149839,
+          4.366401
+        ]
+      },
+      "uff_x1.2_cation_neutral": {
+        "radii_bohr": [
+          3.27225,
+          4.149839,
+          4.366401
+        ]
+      }
+    }
+  },
+  "reference_bondi_x1.2": {
+    "explicit": {
+      "picrate_cation_kcal": -12.7879,
+      "cation_neutral_kcal": -11.5204,
+      "gap_kcal": 1.2675
+    },
+    "implicit": {
+      "picrate_cation_kcal": -12.8003,
+      "cation_neutral_kcal": -11.296,
+      "gap_kcal": 1.5043
+    },
+    "cp_gap_kcal": 1.0033
+  },
+  "variants": {
+    "bondi_x1.1": {
+      "mode": "explicit",
+      "picrate_cation_kcal": -9.7336,
+      "cation_neutral_kcal": -9.876,
+      "gap_kcal": -0.1424,
+      "change_vs_bondi_x1.2_kcal": {
+        "picrate_cation": 3.0543,
+        "cation_neutral": 1.6444,
+        "gap": -1.4099
+      }
+    },
+    "bondi_x1.3": {
+      "mode": "explicit",
+      "picrate_cation_kcal": -15.8256,
+      "cation_neutral_kcal": -12.7874,
+      "gap_kcal": 3.0382,
+      "change_vs_bondi_x1.2_kcal": {
+        "picrate_cation": -3.0377,
+        "cation_neutral": -1.267,
+        "gap": 1.7707
+      }
+    },
+    "uff_x1.2": {
+      "mode": "implicit",
+      "picrate_cation_kcal": -18.6997,
+      "cation_neutral_kcal": -14.4274,
+      "gap_kcal": 4.2723,
+      "change_vs_bondi_x1.2_kcal": {
+        "picrate_cation": -5.8994,
+        "cation_neutral": -3.1314,
+        "gap": 2.768
+      }
+    }
+  }
+}

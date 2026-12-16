@@ -7,4 +7,4 @@
 | 10 | 0.8571 | 0.9000 | 1.04062 | 1.05377 | −0.01315 | 9.00e−06 |
 | 78.3553 | 0.9810 | 0.9872 | 1.03906 | 1.05455 | −0.01549 | 7.90e−06 |
 
-Table: Crystal-frame (M2, 34 heavy atoms fixed at CCDC 1426073 coordinates) dielectric scan at B3LYP-D3(BJ)/6-311++G(d,p) (crossover ε* = 1.645 in Onsager *f*(ε) = 0.3007; linear interpolation ε* = 1.752). {#tbl:tblS5_cgd_c6c_eps_scan}
+Table: X-ray-frame (M2-X, 34 heavy atoms fixed at CCDC 1426073 coordinates, 15 H relaxed) dielectric scan at B3LYP-D3(BJ)/6-311++G(d,p) (crossover ε* = 1.645 in Onsager *f*(ε) = 0.3007; linear interpolation ε* = 1.752). {#tbl:tblS5_c6c_eps_scan}

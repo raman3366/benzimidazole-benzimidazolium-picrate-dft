@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone reviewer reproducibility verification for the BTP CGD archive (< 5 s).
+"""Standalone reviewer reproducibility verification for the BZP archive (file names keep BTP; < 10 s).
 
 Independently re-computes and asserts all headline metrics directly from the raw archived
 calculation files (requires only Python 3.10+, numpy, and scipy):
@@ -7,13 +7,24 @@ calculation files (requires only Python 3.10+, numpy, and scipy):
   (b) Crystal-frame dielectric crossover eps* = 1.645 (Onsager) / 1.752 (linear) from JSONs
   (c) Madelung crystal-embedded B3LYP-D3(BJ) delta_NH = -0.01551 A from JSON & XYZ
   (d) Boys-Bernardi 3-body anticooperativity (+7.05 / +7.15 kcal/mol) & PCM dielectric
-      inversion directly from all 46 raw single-point JSONs
+      inversion (uncorrected IEF-PCM pair energies; counterpoise-corrected in (i)) directly from
+      all 46 raw single-point JSONs
   (e) All 90 raw 1D proton-scan SP JSONs -> independent Colbert-Miller 1D DVR solve
       (+0.02512, +0.00285, -0.03193 A; +44% / +56% ZPE amplification; 945 cm^-1 reversal;
-      9.00 kcal/mol PT barrier on crystal PCM N4-H4A)
+      9.00 kcal/mol maximum of the rigid scan on M2-P PCM N4-H4A)
   (f) SHA256SUMS.txt cryptographic integrity check across every archived file (when present)
   (g) N-D isotope rerun of the same 90 raw SPs (deuteron mass m_D and reduced mass mu_ND):
-      dND0 = +0.02276 A (M1 gas) and -0.02807 A (crystal-frame PCM); 639 cm^-1 reversal
+      dND0 = +0.02276 A (M1 gas) and -0.02807 A (M2-P PCM); 639 cm^-1 reversal
+  (h) Scan-window test: the 90 raw SPs re-solved with the outer DVR edge at 1.45 and 1.40 A
+      (window_test_dvr.json); ground states move <= 0.0013 A (1.50 -> 1.45 A), N-H fundamentals
+      up to 100 cm^-1, every sign unchanged
+  (i) Counterpoise-corrected IEF-PCM pair energies at M1 and M2-P (counterpoise_pcm/): each monomer
+      in its own explicit cavity with and without the partner's basis functions (identical
+      tessellations), added to the archived IEF-PCM pair energies; plus the explicit-cavity
+      recomputation of the pair energies (tessellation check)
+  (j) Cavity-radius test of the screened pair ordering (pcm_cavity_radii/): the two hydrogen-bonded
+      IEF-PCM pair energies at M1 and M2-P recomputed from the raw SPs with Bondi radii x 1.1 and x 1.3
+      and UFF radii x 1.2 (before counterpoise correction), against the Bondi x 1.2 references
 
 Usage:
     python3 scripts/verify_reproducibility.py [--skip-sha256]
@@ -163,12 +174,12 @@ def check_bsse() -> None:
     d3_m4, d3p_m4, pairs_p_m4 = _recompute_bsse_from_raw(
         ROOT / "cluster/three_body_bsse/m4_crystal_trimer_pts", ""
     )
-    _assert_close("M4 crystal trimer 3-body d3E", d3_m4, 7.1530, 1e-3)
-    _assert_close("M4 crystal trimer PCM apparent d3E", d3p_m4, 0.7575, 1e-3)
+    _assert_close("M2-P periodic-frame trimer 3-body d3E", d3_m4, 7.1530, 1e-3)
+    _assert_close("M2-P periodic-frame trimer PCM apparent d3E", d3p_m4, 0.7575, 1e-3)
     assert pairs_p_m4["cation_neutral"] < pairs_p_m4["picrate_cation"], "Expected PCM cat-neu stronger than pic-cat"
     print(
-        f"  [PASS] 3-body BSSE (46 raw SPs): M1 gas d3E={d3_m1:+.4f}, M4 crystal d3E={d3_m4:+.4f} kcal/mol; "
-        f"M4 PCM cat-neu={pairs_p_m4['cation_neutral']:+.2f} vs pic-cat={pairs_p_m4['picrate_cation']:+.2f} kcal/mol"
+        f"  [PASS] 3-body BSSE (46 raw SPs): M1 gas d3E={d3_m1:+.4f}, M2-P d3E={d3_m4:+.4f} kcal/mol; "
+        f"M2-P PCM (uncorrected; CP in check (i)) cat-neu={pairs_p_m4['cation_neutral']:+.2f} vs pic-cat={pairs_p_m4['picrate_cation']:+.2f} kcal/mol"
     )
 
 
@@ -196,7 +207,7 @@ def check_dvr_90_sps() -> None:
         dnh_mu = res["N5_H5"][1]["r_mean_v0_A"] - res["N4_H4A"][1]["r_mean_v0_A"]
         nu5 = res["N5_H5"][0]["nu_0_1_cm1"]
         nu4 = res["N4_H4A"][0]["nu_0_1_cm1"]
-        # Barrier check on N4_H4A (if turnover at r=1.45)
+        # Scan-maximum check on N4_H4A (if turnover at r=1.45)
         e_rel_4 = (e_curves["N4_H4A"] - np.min(e_curves["N4_H4A"])) * HARTREE_TO_KCAL
         return dnh_h, dnh_mu, nu5, nu4, float(e_rel_4[13])
 
@@ -211,15 +222,15 @@ def check_dvr_90_sps() -> None:
     )
     _assert_close("M1 gas DVR dNH0 (m_H)", d1_h, 0.02512, 5e-5)
     _assert_close("M1 gas DVR dNH0 (mu)", d1_mu, 0.02533, 5e-5)
-    _assert_close("M4 crystal gas DVR dNH0 (m_H)", d2_h, 0.00285, 5e-5)
-    _assert_close("M4 crystal PCM DVR dNH0 (m_H)", d3_h, -0.03193, 5e-5)
-    _assert_close("M4 crystal PCM DVR dNH0 (mu)", d3_mu, -0.03232, 5e-5)
-    _assert_close("M4 crystal PCM N4-H4A PT barrier (1.45 A)", bar_p, 9.00, 0.05)
+    _assert_close("M2-P gas DVR dNH0 (m_H)", d2_h, 0.00285, 5e-5)
+    _assert_close("M2-P PCM DVR dNH0 (m_H)", d3_h, -0.03193, 5e-5)
+    _assert_close("M2-P PCM DVR dNH0 (mu)", d3_mu, -0.03232, 5e-5)
+    _assert_close("M2-P PCM N4-H4A scan maximum (1.45 A)", bar_p, 9.00, 0.05)
     rev_cm1 = (nu5_p - nu4_p) - (nu5_g - nu4_g)
     _assert_close("Full anharmonic reversal (cm^-1)", rev_cm1, 945.05, 0.5)
     print(
-        f"  [PASS] 1D Colbert-Miller DVR (90 raw SPs): M1 gas dNH0={d1_h:+.5f}, M4 gas dNH0={d2_h:+.5f}, "
-        f"M4 PCM dNH0={d3_h:+.5f} A; reversal={rev_cm1:.1f} cm^-1; PT barrier={bar_p:.2f} kcal/mol"
+        f"  [PASS] 1D Colbert-Miller DVR (90 raw SPs): M1 gas dNH0={d1_h:+.5f}, M2-P gas dNH0={d2_h:+.5f}, "
+        f"M2-P PCM dNH0={d3_h:+.5f} A; reversal={rev_cm1:.1f} cm^-1; scan max={bar_p:.2f} kcal/mol"
     )
 
 
@@ -259,9 +270,175 @@ def check_nd_isotope() -> None:
     _assert_close("N-D anharmonic reversal (mu_ND, cm^-1)", rev_mu, 697.9, 0.5)
     print(
         f"  [PASS] N-D isotope rerun (90 raw SPs): M1 gas dND0={got[('M1_gas', 'D_rigid')][0]:+.5f}, "
-        f"crystal-frame PCM dND0={got[('M2_pcm', 'D_rigid')][0]:+.5f} A; reversal={rev:.1f} cm^-1 "
+        f"M2-P PCM dND0={got[('M2_pcm', 'D_rigid')][0]:+.5f} A; reversal={rev:.1f} cm^-1 "
         f"({rev_mu:.1f} with mu_ND)"
     )
+
+
+def check_window() -> None:
+    """Re-solve the 90 raw SP curves with the outer DVR edge at 1.50/1.45/1.40 A; compare with window_test_dvr.json."""
+    sys.path.insert(0, str(ROOT / "cluster/quantum_dvr_1d"))
+    from dvr1d import MASS_H_AMU, MASS_N_AMU, solve_dvr_1d  # type: ignore
+
+    mass_d = 2.01410177812
+    masses = {"H_rigid": MASS_H_AMU, "D_rigid": mass_d}
+    r_grid = np.round(np.linspace(0.80, 1.50, 15), 4)
+    curves = {
+        "M1_gas": (ROOT / "cluster/quantum_dvr_1d/m1_b3lyp_d3bj_gas_pts", "c7a_c3gas_{bond}_p{k:02d}.json"),
+        "M2_gas": (ROOT / "cluster/quantum_dvr_1d/m4_crystal_trimer_pts", "c7a_p1_gas_{bond}_p{k:02d}.json"),
+        "M2_pcm": (ROOT / "cluster/quantum_dvr_1d/m4_crystal_trimer_pts", "c7a_p1_pcm_{bond}_p{k:02d}.json"),
+    }
+    ref = json.loads((ROOT / "cluster/quantum_dvr_1d/window_test_dvr.json").read_text())
+    got = {}
+    for model, (pts_dir, tmpl) in curves.items():
+        es = {bond: [float(json.loads((pts_dir / tmpl.format(bond=bond, k=k)).read_text())["energy_Ha"])
+                     for k in range(15)] for bond in ("N5_H5", "N4_H4A")}
+        for rmax in ("1.50", "1.45", "1.40"):
+            for mkey, mass in masses.items():
+                sol = {b: solve_dvr_1d(r_grid, es[b], mass_amu=mass, n_grid=301, r_min_ang=0.80,
+                                       r_max_ang=float(rmax)) for b in es}
+                dx0 = sol["N5_H5"]["r_mean_v0_A"] - sol["N4_H4A"]["r_mean_v0_A"]
+                split = sol["N5_H5"]["nu_0_1_cm1"] - sol["N4_H4A"]["nu_0_1_cm1"]
+                stored = ref["models"][model]["summary"][rmax][mkey]
+                _assert_close(f"{model} {mkey} r_max={rmax} dX0 vs archived JSON", dx0, stored["dX0_A"], 1e-6)
+                _assert_close(f"{model} {mkey} r_max={rmax} splitting vs archived JSON", split, stored["split_cm1"], 1e-2)
+                got[(model, rmax, mkey)] = (dx0, split, sol)
+    for model in curves:
+        for mkey in masses:
+            signs = {(np.sign(got[(model, r, mkey)][0]), np.sign(got[(model, r, mkey)][1])) for r in ("1.50", "1.45", "1.40")}
+            if len(signs) != 1:
+                raise AssertionError(f"{model} {mkey}: a sign changes with the DVR window: {signs}")
+    dnu = max(abs(got[(m, "1.45", "H_rigid")][2][b]["nu_0_1_cm1"] - got[(m, "1.50", "H_rigid")][2][b]["nu_0_1_cm1"])
+              for m in curves for b in ("N5_H5", "N4_H4A"))
+    dr0 = max(abs(got[(m, "1.45", "H_rigid")][2][b]["r_mean_v0_A"] - got[(m, "1.50", "H_rigid")][2][b]["r_mean_v0_A"])
+              for m in curves for b in ("N5_H5", "N4_H4A"))
+    _assert_close("largest N-H fundamental change 1.50 -> 1.45 A (cm^-1)", dnu, 99.9, 0.5)
+    _assert_close("largest <r>0 change 1.50 -> 1.45 A (A)", dr0, 0.00131, 5e-5)
+    print(
+        f"  [PASS] Scan-window test (90 raw SPs, r_max 1.50/1.45/1.40 A): <r>0 moves <= {dr0:.4f} A, "
+        f"N-H nu01 up to {dnu:.1f} cm^-1; all signs unchanged; M2-P PCM N-H splitting "
+        f"{got[('M2_pcm', '1.50', 'H_rigid')][1]:+.1f} / {got[('M2_pcm', '1.45', 'H_rigid')][1]:+.1f} / "
+        f"{got[('M2_pcm', '1.40', 'H_rigid')][1]:+.1f} cm^-1"
+    )
+
+
+EXPECTED_ACP = {  # counterpoise-corrected IEF-PCM pair energies (kcal/mol), Table 6 of the article
+    ("m1_b3lyp_d3bj_gas", "picrate_cation"): -11.7512,
+    ("m1_b3lyp_d3bj_gas", "cation_neutral"): -10.7479,
+    ("m4_crystal_trimer", "picrate_cation"): -11.2824,
+    ("m4_crystal_trimer", "cation_neutral"): -12.0739,
+}
+
+
+def _assert_acp_order(m1: dict, m2: dict) -> None:
+    """Donor ordering under screening, with archived and with explicit-cavity tessellations (both corrected)."""
+    for j in (0, 1):
+        if not m2["cation_neutral"][j] < m2["picrate_cation"][j]:
+            raise AssertionError("M2-P: expected BzH+...Bz more strongly bound than Pic-...BzH+ after correction")
+        if not m1["picrate_cation"][j] < m1["cation_neutral"][j]:
+            raise AssertionError("M1: expected Pic-...BzH+ more strongly bound than BzH+...Bz after correction")
+
+
+def check_counterpoise_pcm() -> None:
+    """Counterpoise-corrected IEF-PCM pair energies (own-cavity scheme) from raw SPs vs the *_acp.json summaries."""
+    base = ROOT / "cluster/three_body_bsse"
+    cp_dir = base / "counterpoise_pcm"
+    pairs = [("picrate", "cation"), ("cation", "neutral"), ("picrate", "neutral")]
+
+    def _r(d: Path, tag: str) -> dict:
+        x = json.loads((d / f"{tag}.json").read_text())
+        assert x["status"] == "ok"
+        return x
+
+    def _e(d: Path, tag: str) -> float:
+        return float(_r(d, tag)["energy_Ha"])
+
+    got = {}
+    for name in ("m1_b3lyp_d3bj_gas", "m4_crystal_trimer"):
+        arch, new = base / f"{name}_pts", cp_dir / f"{name}_pts"
+        ref = json.loads((cp_dir / f"{name}_acp.json").read_text())
+        for x, y in pairs:
+            key = f"{x}_{y}"
+            for k in (x, y):  # identical tessellation with and without the partner's basis functions
+                own, gh = _r(new, f"pcmx_mon_own_{k}"), _r(new, f"pcmx_mon_ghost_{k}_in_{key}")
+                if own["gepol_tesserae_sha256"] != gh["gepol_tesserae_sha256"]:
+                    raise AssertionError(f"{name} {k} in {key}: tessellations differ")
+            d_x = (_e(new, f"pcmx_mon_own_{x}") - _e(new, f"pcmx_mon_ghost_{x}_in_{key}")) * HARTREE_TO_KCAL
+            d_y = (_e(new, f"pcmx_mon_own_{y}") - _e(new, f"pcmx_mon_ghost_{y}_in_{key}")) * HARTREE_TO_KCAL
+            pcm_raw = (_e(arch, f"pcm_pair_{key}") - _e(arch, f"pcm_mon_{x}") - _e(arch, f"pcm_mon_{y}")) * HARTREE_TO_KCAL
+            pcmx_raw = (_e(new, f"pcmx_pair_{key}") - _e(new, f"pcmx_mon_own_{x}") - _e(new, f"pcmx_mon_own_{y}")) * HARTREE_TO_KCAL
+            gas_raw = (_e(arch, f"gas_pair_{key}") - _e(new, f"gas_mon_own_{x}") - _e(new, f"gas_mon_own_{y}")) * HARTREE_TO_KCAL
+            gas_cp = (_e(arch, f"gas_pair_{key}") - _e(arch, f"gas_mon_dim_{x}_in_{key}")
+                      - _e(arch, f"gas_mon_dim_{y}_in_{key}")) * HARTREE_TO_KCAL
+            stored = ref["pairs"][key]
+            for lab, val in (("pcm_cp", pcm_raw + d_x + d_y), ("pcm_raw", pcm_raw), ("pcmx_raw", pcmx_raw),
+                             ("gas_cp", gas_cp), ("gas_raw", gas_raw)):
+                _assert_close(f"{name} {key} {lab} vs archived JSON", val, stored[f"{lab}_kcal"], 1e-3)
+            if d_x + d_y < 0.0:
+                raise AssertionError(f"{name} {key}: negative counterpoise correction")
+            got[(name, key)] = (pcm_raw + d_x + d_y, pcmx_raw + d_x + d_y, d_x + d_y)
+    for (name, key), exp in EXPECTED_ACP.items():
+        _assert_close(f"{name} {key} counterpoise-corrected IEF-PCM pair energy", got[(name, key)][0], exp, 2e-3)
+    m2 = {k: got[("m4_crystal_trimer", k)] for k in ("picrate_cation", "cation_neutral")}
+    m1 = {k: got[("m1_b3lyp_d3bj_gas", k)] for k in ("picrate_cation", "cation_neutral")}
+    _assert_acp_order(m1, m2)
+    print(
+        f"  [PASS] Counterpoise-corrected IEF-PCM pairs (own cavities, identical tessellations): M2-P "
+        f"cat-neu={m2['cation_neutral'][0]:+.2f} vs pic-cat={m2['picrate_cation'][0]:+.2f}; M1 "
+        f"cat-neu={m1['cation_neutral'][0]:+.2f} vs pic-cat={m1['picrate_cation'][0]:+.2f} kcal/mol"
+    )
+
+
+EXPECTED_RAD = {  # gap = E(BzH+...Bz) - E(Pic-...BzH+), kcal/mol, before counterpoise correction
+    ("m4_crystal_trimer", "bondi_x1.3"): 1.0373,
+    ("m4_crystal_trimer", "uff_x1.2"): 2.3119,
+    ("m4_crystal_trimer", "bondi_x1.1"): -1.2666,
+    ("m1_b3lyp_d3bj_gas", "bondi_x1.1"): -0.1424,
+    ("m1_b3lyp_d3bj_gas", "bondi_x1.3"): 3.0382,
+    ("m1_b3lyp_d3bj_gas", "uff_x1.2"): 4.2723,
+}
+
+
+def check_cavity_radii() -> None:
+    """Screened pair ordering with other cavity radii, from raw SPs vs the *_radii.json summaries."""
+    base = ROOT / "cluster/three_body_bsse"
+    rd = base / "pcm_cavity_radii"
+
+    def _e(d: Path, tag: str) -> float:
+        x = json.loads((d / f"{tag}.json").read_text())
+        assert x["status"] == "ok"
+        return float(x["energy_Ha"])
+
+    out, gaps = [], {}
+    for name in ("m4_crystal_trimer", "m1_b3lyp_d3bj_gas"):
+        arch, acp, new = base / f"{name}_pts", base / "counterpoise_pcm" / f"{name}_pts", rd / f"{name}_pts"
+        ref = json.loads((rd / f"{name}_radii.json").read_text())
+        refs = {
+            "explicit": {k: (_e(acp, f"pcmx_pair_{k}") - _e(acp, f"pcmx_mon_own_{k.split('_')[0]}")
+                             - _e(acp, f"pcmx_mon_own_{k.split('_')[1]}")) * HARTREE_TO_KCAL
+                         for k in ("picrate_cation", "cation_neutral")},
+            "implicit": {k: (_e(arch, f"pcm_pair_{k}") - _e(arch, f"pcm_mon_{k.split('_')[0]}")
+                             - _e(arch, f"pcm_mon_{k.split('_')[1]}")) * HARTREE_TO_KCAL
+                         for k in ("picrate_cation", "cation_neutral")},
+        }
+        for mode, r in refs.items():
+            _assert_close(f"{name} Bondi x 1.2 {mode} gap vs archived JSON", r["cation_neutral"] - r["picrate_cation"],
+                          ref["reference_bondi_x1.2"][mode]["gap_kcal"], 1e-3)
+        for v, stored in ref["variants"].items():
+            e = {f: _e(new, f"{v}_{f}") for f in ("picrate", "cation", "neutral", "picrate_cation", "cation_neutral")}
+            pc = (e["picrate_cation"] - e["picrate"] - e["cation"]) * HARTREE_TO_KCAL
+            cn = (e["cation_neutral"] - e["cation"] - e["neutral"]) * HARTREE_TO_KCAL
+            _assert_close(f"{name} {v} Pic-...BzH+ vs archived JSON", pc, stored["picrate_cation_kcal"], 1e-3)
+            _assert_close(f"{name} {v} BzH+...Bz vs archived JSON", cn, stored["cation_neutral_kcal"], 1e-3)
+            _assert_close(f"{name} {v} gap (article)", cn - pc, EXPECTED_RAD[(name, v)], 2e-3)
+            out.append(f"{'M2-P' if name.startswith('m4') else 'M1'} {v} gap={cn - pc:+.2f}")
+            gaps[(name, v)] = cn - pc
+        for mode, r in refs.items():
+            gaps[(name, f"bondi_x1.2_{mode}")] = r["cation_neutral"] - r["picrate_cation"]
+    for v in ("bondi_x1.1", "bondi_x1.2_explicit", "bondi_x1.3", "uff_x1.2", "bondi_x1.2_implicit"):
+        if not gaps[("m4_crystal_trimer", v)] < gaps[("m1_b3lyp_d3bj_gas", v)]:
+            raise AssertionError(f"{v}: expected the M2-P geometry to shift the balance toward BzH+...Bz")
+    print("  [PASS] Cavity-radius test (raw SPs, gap = BzH+...Bz - Pic-...BzH+ before CP, kcal/mol): " + "; ".join(out))
 
 
 def check_sha256(skip: bool) -> None:
@@ -299,6 +476,9 @@ def main() -> int:
     check_bsse()
     check_dvr_90_sps()
     check_nd_isotope()
+    check_window()
+    check_counterpoise_pcm()
+    check_cavity_radii()
     check_sha256(args.skip_sha256)
     print(f"=== ALL CHECKS PASSED in {time.perf_counter() - t0:.2f} s ===")
     return 0

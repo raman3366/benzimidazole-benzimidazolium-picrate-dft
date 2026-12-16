@@ -137,8 +137,8 @@ def plot(data: dict, out_stem: Path, is_mock: bool = False):
     fig, axes = plt.subplots(1, 3, figsize=(st.DOUBLE_W, 2.95), sharey=True, gridspec_kw={"wspace": 0.08})
     panels = [
         (axes[0], "c3_gas", r"$\mathbf{(a)}$ M1 Gas ($\varepsilon=1$)", "+44%"),
-        (axes[1], "p1_gas", r"$\mathbf{(b)}$ M2 Crystal ($\varepsilon=1$)", ""),
-        (axes[2], "p1_pcm", r"$\mathbf{(c)}$ M2 Crystal ($\varepsilon=78.4$)", "+56%"),
+        (axes[1], "p1_gas", r"$\mathbf{(b)}$ M2-P periodic frame ($\varepsilon=1$)", ""),
+        (axes[2], "p1_pcm", r"$\mathbf{(c)}$ M2-P periodic frame ($\varepsilon=78.4$)", "+56%"),
     ]
     for ax, env, title, amp in panels:
         ed = data[env]
@@ -180,7 +180,7 @@ def plot(data: dict, out_stem: Path, is_mock: bool = False):
             idx_b = int(np.argmin(np.abs(ed["n4h4a"]["r_pts"] - b_r)))
             v_bar = float(ed["n4h4a"]["V_pts"][idx_b])
             ax.annotate(
-                f"PT barrier {v_bar:.2f}\n($E_0 = {ed['n4h4a']['E0']:.2f}$)",
+                f"scan maximum {v_bar:.2f}\n($E_0 = {ed['n4h4a']['E0']:.2f}$)",
                 xy=(b_r, v_bar), xytext=(1.22, 16.5),
                 fontsize=5.6, color=st.OI["blue"], fontweight="bold", ha="center",
                 arrowprops=dict(arrowstyle="->", color=st.OI["blue"], lw=0.8),

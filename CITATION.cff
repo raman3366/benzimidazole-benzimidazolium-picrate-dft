@@ -20,12 +20,13 @@ authors:
     affiliation: "PG and Research Department of Physics, Thiagarajar College (Autonomous), Madurai 625009, Tamil Nadu, India"
   - family-names: "Varaddharajan"
     given-names: "Venkatramanan"
-    affiliation: "Department of Biotechnology, PSG College of Technology, Peelamedu, Coimbatore, Tamil Nadu, India"
+    affiliation: "Department of Biotechnology, PSG College of Technology, Peelamedu, Coimbatore 641004, Tamil Nadu, India"
   - family-names: "Selvarani"
     given-names: "S."
     affiliation: "PG and Research Department of Zoology, Thiagarajar College (Autonomous), Madurai 625009, Tamil Nadu, India"
 repository-code: "https://github.com/raman3366/benzimidazole-benzimidazolium-picrate-dft"
 version: "1.1.0"
+date-released: "2026-12-16"
 # CC BY 4.0 for the dataset as a whole (data and documentation); code is MIT (LICENSE).
 license: CC-BY-4.0
 keywords:

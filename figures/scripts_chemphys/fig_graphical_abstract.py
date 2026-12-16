@@ -85,7 +85,7 @@ def draw_screening(ax, data):
             fontsize=6.0, color=INK)
     ax.text(1.02, 12.8, "N5–H5 longer ↑", ha="right", va="center", fontsize=5.9, color=SUB)
     ax.text(0.0, -9.5, "N4–H4A longer ↓", ha="left", va="center", fontsize=5.9, color=SUB)
-    ax.text(fx[0] + 0.05, dy[0], "vacuum", ha="left", va="center", fontsize=6.0, color=INK)
+    ax.text(fx[0] + 0.05, dy[0], "vacuum (X-ray frame)", ha="left", va="center", fontsize=6.0, color=INK)
     ax.set_xlim(-0.03, 1.05)
     ax.set_ylim(-26, 16)
     ax.set_xlabel(r"screening $f(\varepsilon)$", fontsize=6.6, labelpad=1.5, color=INK)
@@ -97,7 +97,7 @@ def draw_screening(ax, data):
 
 def draw_isotope(ax, nd):
     s1, s2 = nd["models"]["M1_gas"]["summary"], nd["models"]["M2_pcm"]["summary"]
-    groups = [("vacuum", s1, VER), ("screened", s2, BLU)]
+    groups = [("relaxed\nvacuum (M1)", s1, VER), ("screened\ncrystal (M2-P)", s2, BLU)]
     w = 0.34
     for i, (lab, s, col) in enumerate(groups):
         h, d = s["H_rigid"]["dX0_A"] * 1000.0, s["D_rigid"]["dX0_A"] * 1000.0
@@ -105,14 +105,13 @@ def draw_isotope(ax, nd):
         ax.bar(i + w / 2 + 0.03, d, w, color="white", edgecolor=col, hatch="//////", lw=0.8, zorder=3)
         sgn = 1 if h > 0 else -1
         for x, v, t in ((i - w / 2 - 0.03, h, "H"), (i + w / 2 + 0.03, d, "D")):
-            ax.text(x, v + sgn * 1.3, f"{abs(v):.1f}", ha="center",
+            ax.text(x, v + sgn * 1.3, f"{v:+.1f}".replace("-", "\u2212"), ha="center",
                     va="bottom" if sgn > 0 else "top", fontsize=5.6, color=INK)
             ax.text(x, -sgn * 1.4, "N–" + t, ha="center", va="top" if sgn > 0 else "bottom", fontsize=5.9,
                     color=INK)
-        pct = 100.0 * (1.0 - d / h)
-        ax.text(i, sgn * 42.5, f"N–D: −{pct:.0f}%", ha="center", va="center", fontsize=6.2, color=INK,
+        ax.text(i, sgn * 42.5, "N–D: sign kept", ha="center", va="center", fontsize=6.2, color=INK,
                 fontweight="bold")
-        ax.text(i, -sgn * 9.0, lab, ha="center", va="center", fontsize=6.2, color=SUB, style="italic")
+        ax.text(i, -50.0, lab, ha="center", va="top", fontsize=6.2, color=SUB, style="italic", clip_on=False)
     ax.axhline(0.0, color="#999999", lw=0.7, zorder=2)
     ax.set_xlim(-0.6, 1.6)
     ax.set_ylim(-46, 46)
@@ -141,7 +140,10 @@ def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT.with_suffix(".pdf"), dpi=600)
     fig.savefig(OUT.with_suffix(".png"), dpi=600)
-    fig.savefig(OUT.with_suffix(".tif"), dpi=600, pil_kwargs={"compression": "tiff_lzw"})
+    # Elsevier artwork: RGB TIFF without an alpha channel (EM and production checks)
+    from PIL import Image
+    Image.open(OUT.with_suffix(".png")).convert("RGB").save(
+        OUT.with_suffix(".tif"), compression="tiff_lzw", dpi=(600, 600))
     plt.close(fig)
     print(f"wrote {OUT.relative_to(REPO)}.pdf/.png/.tif ({W_CM} x {H_CM} cm, 600 dpi)")
     return 0

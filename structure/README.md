@@ -1,6 +1,6 @@
 # Crystal Structure and Hydrogen-Bonded Cluster Specification
 
-- **Compound:** Benzimidazole benzimidazolium picrate (BTP), C₂₀H₁₅N₇O₇, triclinic *P*1̄, *Z* = 2, 293 K.
+- **Compound:** Benzimidazole benzimidazolium picrate (BZP in the article; working label `BTP` in file names), C₂₀H₁₅N₇O₇, triclinic *P*1̄, *Z* = 2, 293 K.
 - **Source:** Jagadesan, A.; Peramaiyan, G.; Srinivasan, T.; Mohan Kumar, R.; Arjunan, S. *J. Cryst. Growth* **2016**, *436*, 40–45 ([doi:10.1016/j.jcrysgro.2015.11.013](https://doi.org/10.1016/j.jcrysgro.2015.11.013)); deposition **CCDC 1426073** ([doi:10.5517/cc1jvycp](https://doi.org/10.5517/cc1jvycp)).
 - **CIF redistribution:** The deposited `.cif` file is not redistributed here. Download it directly from the CCDC (https://www.ccdc.cam.ac.uk/structures/) and verify it against the SHA-256 checksum of the copy used in this study:
 

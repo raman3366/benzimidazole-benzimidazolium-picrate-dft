@@ -1,0 +1,103 @@
+{
+  "scheme": "E_int,CP(PCM) = E_int(PCM, archived) + delta_A + delta_B; delta_k = E_k(own basis) - E_k(pair basis), both in the explicit cavity of monomer k",
+  "gates": {
+    "G1_archived_points": {
+      "g1_pcm_mon_cation": {
+        "new": -380.45640138751725,
+        "archived": -380.4564013875172,
+        "diff_Ha": -5.684341886080802e-14
+      },
+      "gate_gas_mon_dim_cation_in_cation_neutral": {
+        "new": -380.36699660386313,
+        "archived": -380.3669966038623,
+        "diff_Ha": -8.526512829121202e-13
+      }
+    },
+    "G2_sphere_sets": {
+      "cation_vs_implicit_max_abs_bohr": 5.329070518200751e-15,
+      "picrate_explicit_spheres_max_abs_bohr": 5.329070518200751e-15,
+      "cation_explicit_spheres_max_abs_bohr": 4.884981308350689e-15,
+      "neutral_explicit_spheres_max_abs_bohr": 5.329070518200751e-15
+    },
+    "G3_identical_tessellation": {
+      "picrate_in_picrate_cation": {
+        "identical_tessellation": true,
+        "finite_elements": 1086
+      },
+      "cation_in_picrate_cation": {
+        "identical_tessellation": true,
+        "finite_elements": 950
+      },
+      "cation_in_cation_neutral": {
+        "identical_tessellation": true,
+        "finite_elements": 950
+      },
+      "neutral_in_cation_neutral": {
+        "identical_tessellation": true,
+        "finite_elements": 908
+      },
+      "picrate_in_picrate_neutral": {
+        "identical_tessellation": true,
+        "finite_elements": 1086
+      },
+      "neutral_in_picrate_neutral": {
+        "identical_tessellation": true,
+        "finite_elements": 908
+      }
+    }
+  },
+  "pairs": {
+    "picrate_cation": {
+      "gas_raw_kcal": -88.9157,
+      "gas_cp_kcal": -87.9075,
+      "gas_bsse_kcal": 1.0082,
+      "pcm_raw_kcal": -12.188,
+      "pcm_delta_A_kcal": 0.639,
+      "pcm_delta_B_kcal": 0.2666,
+      "pcm_bsse_kcal": 0.9056,
+      "pcm_cp_kcal": -11.2824,
+      "pcmx_raw_kcal": -12.0237,
+      "pcmx_cp_kcal": -11.1181,
+      "tessellation_effect_kcal": 0.1642
+    },
+    "cation_neutral": {
+      "gas_raw_kcal": -27.8201,
+      "gas_cp_kcal": -27.2516,
+      "gas_bsse_kcal": 0.5685,
+      "pcm_raw_kcal": -12.5739,
+      "pcm_delta_A_kcal": 0.2415,
+      "pcm_delta_B_kcal": 0.2584,
+      "pcm_bsse_kcal": 0.4999,
+      "pcm_cp_kcal": -12.0739,
+      "pcmx_raw_kcal": -12.3619,
+      "pcmx_cp_kcal": -11.862,
+      "tessellation_effect_kcal": 0.212
+    },
+    "picrate_neutral": {
+      "gas_raw_kcal": 1.031,
+      "gas_cp_kcal": 1.0731,
+      "gas_bsse_kcal": 0.042,
+      "pcm_raw_kcal": -0.0368,
+      "pcm_delta_A_kcal": 0.0312,
+      "pcm_delta_B_kcal": 0.006,
+      "pcm_bsse_kcal": 0.0372,
+      "pcm_cp_kcal": 0.0004,
+      "pcmx_raw_kcal": -0.0267,
+      "pcmx_cp_kcal": 0.0105,
+      "tessellation_effect_kcal": 0.0101
+    }
+  },
+  "ordering": {
+    "note": "gap = E(BzH+...Bz) - E(Pic-...BzH+); negative = BzH+...Bz more strongly bound",
+    "pcm_raw_gap_kcal": -0.3859,
+    "pcm_cp_gap_kcal": -0.7915,
+    "pcmx_raw_gap_kcal": -0.3382,
+    "pcmx_cp_gap_kcal": -0.7439,
+    "gas_cp_gap_kcal": 60.6559
+  },
+  "monomer_frame_effect_Ha": {
+    "picrate": 1.040448114508763e-05,
+    "cation": -0.00023484011410346284,
+    "neutral": 7.774170569518901e-06
+  }
+}

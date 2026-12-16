@@ -1,0 +1,57 @@
+{
+  "pairs": {
+    "picrate_cation": {
+      "gas_raw_kcal": -88.9157,
+      "gas_cp_kcal": -87.9075,
+      "gas_bsse_kcal": 1.0082,
+      "pcm_raw_kcal": -12.188,
+      "pcm_cp_kcal": -16.089,
+      "pcm_bsse_kcal": -3.901,
+      "pcm_raw_plus_gas_bsse_kcal": -11.1798
+    },
+    "cation_neutral": {
+      "gas_raw_kcal": -27.8201,
+      "gas_cp_kcal": -27.2516,
+      "gas_bsse_kcal": 0.5685,
+      "pcm_raw_kcal": -12.5739,
+      "pcm_cp_kcal": -14.682,
+      "pcm_bsse_kcal": -2.1081,
+      "pcm_raw_plus_gas_bsse_kcal": -12.0054
+    },
+    "picrate_neutral": {
+      "gas_raw_kcal": 1.031,
+      "gas_cp_kcal": 1.0731,
+      "gas_bsse_kcal": 0.042,
+      "pcm_raw_kcal": -0.0368,
+      "pcm_cp_kcal": 0.0101,
+      "pcm_bsse_kcal": 0.0468,
+      "pcm_raw_plus_gas_bsse_kcal": 0.0053
+    }
+  },
+  "gate": {
+    "pcm_mon_cation": {
+      "new": -380.45640138751753,
+      "archived": -380.4564013875172,
+      "diff_Ha": -3.410605131648481e-13
+    },
+    "gas_mon_dim_cation_in_cation_neutral": {
+      "new": -380.36699660386313,
+      "archived": -380.3669966038623,
+      "diff_Ha": -8.526512829121202e-13
+    }
+  },
+  "cavity_spheres_pcm_ghost": {
+    "picrate_in_picrate_cation": 34,
+    "cation_in_picrate_cation": 34,
+    "cation_in_cation_neutral": 31,
+    "neutral_in_cation_neutral": 31,
+    "picrate_in_picrate_neutral": 33,
+    "neutral_in_picrate_neutral": 33
+  },
+  "ordering": {
+    "pcm_raw_gap_kcal (cat-neu minus pic-cat)": -0.3859,
+    "pcm_cp_gap_kcal": 1.407,
+    "pcm_raw_plus_gas_bsse_gap_kcal": -0.8256,
+    "note": "negative gap = BzH+...Bz more strongly bound than Pic-...BzH+"
+  }
+}

@@ -202,13 +202,13 @@ def main(argv=None) -> int:
 
     callouts = [
         (mid_n5o7, (mid_n5o7[0] + 2.3, mid_n5o7[1] + 4.3),
-         f"N5–H5···O7$^-$ (M1)\n{d_n5_o7:.3f} Å", st.OI["vermilion"], True),
+         f"N5–H5···O7$^-$\n{d_n5_o7:.3f} Å", st.OI["vermilion"], True),
         (mid_n5o3, (mid_n5o3[0] - 2.3, mid_n5o3[1] - 3.3),
          f"N5···O3\n{d_n5_o3:.3f} Å", st.OI["orange"], False),
         (mid_n4n6, (mid_n4n6[0] + 0.2, mid_n4n6[1] - 3.1),
-         f"N4–H4A···N6 (M1)\n{d_n4_n6:.3f} Å", st.OI["blue"], True),
+         f"N4–H4A···N6\n{d_n4_n6:.3f} Å", st.OI["blue"], True),
         (mid_n7o2, (mid_n7o2[0] + 2.3, mid_n7o2[1] - 0.1),
-         f"N7–H7···O2 (M3)\n{d_n7_o2:.3f} Å", st.OI["green"], True),
+         f"N7–H7···O2\n{d_n7_o2:.3f} Å", st.OI["green"], True),
     ]
     for xy, xytext, txt, col, bold in callouts:
         ax1.annotate(
@@ -223,7 +223,7 @@ def main(argv=None) -> int:
     # Subtle key atom labels tucked cleanly outside bonds
     for txt, pt, (dx, dy), col in [
         ("O7", p_pic["O7"], (-0.55, -0.50), st.OI["vermilion"]),
-        ("O3", p_pic["O3"], (0.65, 0.50), st.OI["orange"]),
+        ("O3", p_pic["O3"], (-0.70, 0.05), st.OI["orange"]),
         ("N5", p_bzh["N5"], (-0.48, 0.72), st.OI["black"]),
         ("N4", p_bzh["N4"], (0.35, -0.62), st.OI["black"]),
         ("N6", p_bz["N6"], (-0.30, 0.80), st.OI["blue"]),
@@ -243,7 +243,7 @@ def main(argv=None) -> int:
              color=st.OI["vermilion"], fontweight="bold")
     ax1.text(c_bzh[0], c_bzh[1] - 2.85, r"BzH$^+$ (1_545)", fontsize=7.0, ha="center",
              color=st.OI["black"], fontweight="bold")
-    ax1.text(c_bz[0] + 2.2, c_bz[1] - 2.95, "Neutral Bz (2_655)", fontsize=7.0, ha="center",
+    ax1.text(c_bz[0] + 2.6, c_bz[1] - 3.35, "Neutral Bz (2_655)", fontsize=7.0, ha="center",
              color=st.OI["blue"], fontweight="bold")
     ax1.text(c_p4[0] - 2.6, c_p4[1] + 0.4, "Neighbor\nPicrate$^-$ ($x,y,z-1$)", fontsize=6.3, ha="right",
              va="center", color=st.OI["grey"])
@@ -252,7 +252,7 @@ def main(argv=None) -> int:
     ax1.axis("off")
     ax1.set_xlim(-8.8, 9.6)
     ax1.set_ylim(-6.3, 13.0)
-    ax1.set_title(r"$\mathbf{(a)}$ H-bonded trimer (M1) + cooperative N7–H7···O2 (M3)",
+    ax1.set_title(r"$\mathbf{(a)}$ Crystallographic trimer (X-ray, 293 K) + external N7–H7···O2",
                   loc="left", fontsize=7.5, pad=6)
 
     # ---- Panel (b): Edge-on view showing 6.0 deg coplanarity + both pi-stacks ----
@@ -299,7 +299,7 @@ def main(argv=None) -> int:
     ax2.set_title(r"$\mathbf{(b)}$ Edge-on packing: $\pi$-stacks lock ring coplanarity",
                   loc="left", fontsize=7.6, pad=6)
 
-    out_paths = st.save_fig(fig, args.out, dpi=st.DPI_PRINT)
+    out_paths = st.save_fig(fig, args.out, dpi=st.DPI_LINE)  # 600 dpi: Elsevier combination artwork needs >= 500
     print(f"[Fig 1] Generated {', '.join(str(p) for p in out_paths)} "
           f"(N5...O7={d_n5_o7:.3f}, N4...N6={d_n4_n6:.3f}, N7...O2={d_n7_o2:.3f}, angle={ang_bzh_bz:.2f} deg)")
     return 0

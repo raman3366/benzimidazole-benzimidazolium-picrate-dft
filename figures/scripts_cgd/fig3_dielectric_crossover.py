@@ -117,7 +117,7 @@ def plot(data: dict, out_stem: Path, is_mock: bool = False):
         fx = [f_onsager(e) for e, _ in data["c6c"]]
         dy = [d for _, d in data["c6c"]]
         ax.plot(fx, dy, "-s" if len(data["c6"]) < 2 else "--s", color=st.OI["orange"],
-                lw=1.55, ms=4.4, label="M2 Crystal-frame trimer", zorder=4)
+                lw=1.55, ms=4.4, label="M2-X (X-ray frame)", zorder=4)
 
     if data.get("f_star") is not None and data.get("eps_star") is not None:
         fs, lbl = data["f_star"], data["eps_star_label"]

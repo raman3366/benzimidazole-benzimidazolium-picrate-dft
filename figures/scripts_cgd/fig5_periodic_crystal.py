@@ -60,7 +60,7 @@ def extract_data(master: dict):
     candidates = [
         (r"M1 B3LYP ($\varepsilon=1$)", _from_opt(opts.get("c2_gas"))),
         (r"M1 B3LYP-D3 ($\varepsilon=1$)", _from_opt(opts.get("c3_gas"))),
-        (r"M1 CAM-B3LYP ($\varepsilon=1$)", _from_opt(opts.get("c4_gas"))),
+        (r"M1 CAM-B3LYP-D3 ($\varepsilon=1$)", _from_opt(opts.get("c4_gas"))),
         (r"M1 B3LYP-D3 ($\varepsilon=78.4$)", _from_opt(opts.get("c3_pcm"))),
     ]
     c11_first = next(iter(c11p.values()), None)
@@ -118,7 +118,7 @@ def plot(data: dict, out_stem: Path, is_mock: bool = False):
     ax2.set_xticklabels(labels, fontsize=6.2, rotation=32, ha="right", rotation_mode="anchor")
     ax2.set_ylabel(r"BzH$^+$/Bz interplanar angle (°)")
     ax2.set_ylim(0, 92)
-    ax2.set_title(r"$\mathbf{(b)}$ Ring coplanarity restored by lattice", loc="left", fontsize=7.8, pad=6)
+    ax2.set_title(r"$\mathbf{(b)}$ Ring coplanarity retained in the crystal models", loc="left", fontsize=7.8, pad=6)
 
     if is_mock:
         fig.text(0.99, 0.01, "MOCK LAYOUT TEST", fontsize=6.5, color=st.OI["vermilion"],
